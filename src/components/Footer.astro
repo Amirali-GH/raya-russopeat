@@ -1,14 +1,15 @@
 ---
 import { site } from "../data/site";
 import { telegramHref, whatsappHref } from "../lib/format";
+import Logo from "./Logo.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container foot-grid">
-    <div>
-      <h2>{site.brand.name}</h2>
+    <div class="foot-brand">
+      <Logo tone="cream" />
       <p>{site.brand.shortDescription}</p>
       <p>
         <a href={`tel:${site.contact.mobileTel}`}>{site.contact.mobileDisplay}</a>

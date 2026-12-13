@@ -22,21 +22,24 @@ const crumbs = [
     <p class="lede">مبلغ را سرور از فهرست کالا حساب می‌کند، نه از عددی که مرورگر بفرستد. بعد از ساخت درخواست، به صفحه زرین‌پال می‌روید.</p>
   </header>
   <section class="container section grid-2">
-    <form id="pay-form" class="form-grid panel">
+    <form id="pay-form" class="form-grid panel" data-tel={site.contact.mobileTel} data-phone={site.contact.mobileDisplay}>
       <div id="pay-summary"></div>
+      <h2>مشخصات گیرنده</h2>
       <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
-      <label><span>نام و نام خانوادگی</span><input name="name" required autocomplete="name" /></label>
-      <label><span>موبایل</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
+      <div class="form-grid two">
+        <label><span>نام و نام خانوادگی</span><input name="name" required autocomplete="name" /></label>
+        <label><span>موبایل</span><input class="ltr" name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
+      </div>
       <label><span>شهر</span><input name="city" required autocomplete="address-level2" /></label>
       <label><span>نشانی</span><textarea name="address" required autocomplete="street-address"></textarea></label>
-      <label><span>یادداشت</span><textarea name="note" placeholder="اختیاری"></textarea></label>
+      <label><span>یادداشت</span><textarea name="note" placeholder="اختیاری؛ گرید یا ساعت تحویل"></textarea></label>
       {site.payment.sandbox && (
         <p class="alert">
           درگاه روی سندباکس زرین‌پال است و شناسه پذیرنده فعلی آزمایشی است. به صفحه آزمایشی زرین‌پال منتقل می‌شوید و پول واقعی گرفته نمی‌شود.
           برای فروش واقعی، شناسه پذیرنده را در پیکربندی بگذارید و sandbox را خاموش کنید.
         </p>
       )}
-      <p id="pay-alert" class="alert" hidden></p>
+      <p id="pay-alert" class="alert" role="alert" hidden></p>
       <button class="btn btn-dark" type="submit">انتقال به درگاه زرین‌پال</button>
       <p class="fine">اگر درگاه خطا بدهد، هیچ پرداختی ثبت نمی‌شود. راه دیگر: <a href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a></p>
     </form>

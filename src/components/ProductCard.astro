@@ -1,15 +1,16 @@
 ---
 import type { Product } from "../data/site";
-import { site } from "../data/site";
+import { productFacts, site } from "../data/site";
 import { bagPhotoId } from "../data/photo-alts";
 import Photo from "./Photo.astro";
-import { formatToman, productPath } from "../lib/format";
+import { faNum, formatToman, productPath, whatsappHref } from "../lib/format";
 
 interface Props {
   product: Product;
 }
 const { product } = Astro.props;
-const ratio = product.volumeLiters === 250 ? "ratio-45" : "ratio-1";
+const facts = productFacts(product);
+const wa = whatsappHref(site.contact.whatsapp, `سلام، برای استعلام عمده ${product.name} پیام می‌دهم.`);
 ---
 
 <article
@@ -19,23 +20,28 @@ const ratio = product.volumeLiters === 250 ? "ratio-45" : "ratio-1";
   data-grade={product.grade}
   data-treatment={product.treatment}
 >
-  <a href={productPath(product.slug)}>
-    <div class:list={["product-photo", ratio]}>
+  <a class="card-link" href={productPath(product.slug)}>
+    <div class="product-photo ratio-1">
       <Photo
         id={bagPhotoId(product.volumeLiters)}
-        alt={`${product.name}؛ کیسه ${product.volumeLiters.toLocaleString("fa-IR")} لیتری روسوپیت`}
+        alt={`${product.name}؛ کیسه ${faNum(product.volumeLiters)} لیتری، پیت ماس روسیه`}
         sizes="(min-width: 980px) 340px, (min-width: 720px) 46vw, 100vw"
       />
     </div>
-    <p class="meta">{product.color} · گرید {product.grade} · {product.treatment}</p>
+    <ul class="chip-row" aria-label="مشخصات">
+      <li>{facts.origin}</li>
+      <li>دانه‌بندی {facts.fraction}</li>
+      <li>{faNum(product.volumeLiters)} لیتر</li>
+    </ul>
     <h3>{product.name}</h3>
     <p class="meta">{product.excerpt}</p>
   </a>
-  <div class="card-foot buybox">
+  <div class="card-foot">
     <p class="price">
       {formatToman(product.priceToman)}
       {site.pricesAreSample && <small>قیمت نمونه</small>}
     </p>
-    <button class="btn btn-dark" type="button" data-add data-id={product.id}>افزودن</button>
+    <button class="btn btn-dark" type="button" data-add data-id={product.id}>افزودن به سبد</button>
   </div>
+  <a class="card-inquiry" href={wa}>استعلام عمده در واتساپ</a>
 </article>

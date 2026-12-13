@@ -22,9 +22,13 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ما�
   <header class="container page-hero">
     <h1>پیت ماس عمده</h1>
     <p class="lede">
-      سفارش عمده یعنی گرید، شهر و تعداد را با هم ببندیم، نه این‌که یک درصد تخفیف ساختگی روی سایت بنویسیم.
+      پیت ماس وارداتی روسیه برای کسی که هر هفته سینی پر می‌کند. سفارش عمده یعنی گرید، شهر و تعداد را با هم ببندیم، نه یک درصد تخفیف ساختگی.
       حداقل گفت‌وگو در این پیش‌نمایش {faNum(site.commerce.wholesaleMinPacks)} بسته است و این عدد سیاست نمونه است؛ در پیکربندی عوضش کنید.
     </p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href={wa}>درخواست در واتساپ</a>
+      <a class="btn btn-ghost" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a>
+    </div>
   </header>
   <section class="container section">
     <Photo id="product-bags-warehouse-01" class="wide-photo" sizes="(min-width: 980px) 1100px, 100vw" />
@@ -71,7 +75,7 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ما�
       </label>
       <label><span>تعداد بسته</span><input name="quantity" inputmode="numeric" placeholder={`مثلاً ${faNum(site.commerce.wholesaleMinPacks)}`} /></label>
       <label><span>شهر و توضیح</span><textarea name="message" required placeholder="شهر، محصول کشت و این‌که نشا می‌خواهید یا گروبگ"></textarea></label>
-      <p id="inquiry-alert" class="alert" hidden></p>
+      <p id="inquiry-alert" class="alert" role="alert" hidden></p>
       <button class="btn btn-dark" type="submit">ثبت درخواست عمده</button>
       <p class="fine">فرم روی سرور ذخیره می‌شود و ایمیل خودکار نمی‌فرستد. بعد از ثبت، لینک واتساپ همان متن را می‌دهد.</p>
     </form>

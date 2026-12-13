@@ -142,7 +142,19 @@ export function renderCartPage() {
   if (!root) return;
   const rows = lineRows();
   if (rows.length === 0) {
-    root.innerHTML = `<div class="empty"><h2>سبد خالی است</h2><p>از فهرست خرید پیت ماس یک گرید را انتخاب کنید، یا تلفنی سفارش دهید.</p><a class="btn btn-dark" href="/kharid-pit-mas">رفتن به خرید پیت ماس</a></div>`;
+    const tel = root.dataset.tel || "";
+    const phone = root.dataset.phone || "";
+    const waNum = (root.dataset.wa || "").replace(/\D/g, "");
+    const wa = `https://wa.me/${waNum}?text=${encodeURIComponent("سلام، برای سفارش پیت ماس پیام می‌دهم.")}`;
+    root.innerHTML = `<div class="empty-panel">
+      <h2>سبد خالی است</h2>
+      <p>یک بسته را از فهرست انتخاب کنید، یا برای عمده مستقیم پیام بدهید.</p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="/kharid-pit-mas">مشاهده بسته‌ها</a>
+        <a class="btn btn-ghost" href="tel:${tel}">تماس ${escapeHtml(phone)}</a>
+        <a class="btn btn-wa" href="${wa}">واتساپ</a>
+      </div>
+    </div>`;
     return;
   }
   const total = rows.reduce((sum, row) => sum + row.lineTotal, 0);
@@ -157,7 +169,7 @@ export function renderCartPage() {
           (row) => `<div class="cart-line" role="row">
             <div>
               <a href="/kharid-pit-mas/${row.product.slug}">${escapeHtml(row.product.name)}</a>
-              <p class="muted">${faNum(row.product.volumeLiters)} لیتر · ${escapeHtml(row.product.grade)} · ${escapeHtml(row.product.color)}</p>
+              <p class="muted">${faNum(row.product.volumeLiters)} لیتر · دانه‌بندی ${escapeHtml(row.product.grade)} · ${escapeHtml(row.product.color)} · روسیه</p>
             </div>
             <div class="qty">
               <button type="button" data-line-dec="${row.product.id}" aria-label="کم کردن">−</button>
@@ -208,10 +220,12 @@ export function renderCheckout() {
   if (!form || !summary) return;
   const rows = lineRows();
   if (rows.length === 0) {
-    form.querySelectorAll("label, button, .alert, .fine, .hp").forEach((node) => {
+    form.querySelectorAll("label, button, .alert, .fine, .hp, h2").forEach((node) => {
       (node as HTMLElement).hidden = true;
     });
-    summary.innerHTML = `<div class="empty"><h2>سبدی برای پرداخت نیست</h2><p><a href="/kharid-pit-mas">ابتدا پیت ماس را انتخاب کنید</a> یا تلفنی سفارش دهید.</p></div>`;
+    const tel = form.dataset.tel || "";
+    const phone = form.dataset.phone || "";
+    summary.innerHTML = `<div class="empty-panel"><h2>سبدی برای پرداخت نیست</h2><p>اول بسته را انتخاب کنید. اگر عجله دارید، تلفنی سفارش دهید.</p><div class="btn-row"><a class="btn btn-dark" href="/sabad">بازگشت به سبد</a><a class="btn btn-ghost" href="/kharid-pit-mas">مشاهده بسته‌ها</a><a class="btn btn-ghost" href="tel:${tel}">تماس ${escapeHtml(phone)}</a></div></div>`;
     return;
   }
   const total = rows.reduce((sum, row) => sum + row.lineTotal, 0);

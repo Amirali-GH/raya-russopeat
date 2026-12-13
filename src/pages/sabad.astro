@@ -20,7 +20,13 @@ const crumbs = [
     <h1>سبد خرید</h1>
     <p class="lede">مبلغ این صفحه بهای کالاست، بدون کرایه. برای پرداخت به درگاه زرین‌پال می‌روید؛ تا وقتی سندباکس روشن است پول واقعی جابه‌جا نمی‌شود.</p>
   </header>
-  <section class="container section" id="cart-root">
+  <section
+    class="container section"
+    id="cart-root"
+    data-tel={site.contact.mobileTel}
+    data-phone={site.contact.mobileDisplay}
+    data-wa={site.contact.whatsapp}
+  >
     <p>در حال خواندن سبد…</p>
   </section>
   <noscript class="container"><p>برای دیدن سبد جاوااسکریپت لازم است. می‌توانید تلفنی سفارش دهید: {site.contact.mobileDisplay}</p></noscript>

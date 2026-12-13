@@ -18,36 +18,37 @@ const jsonLd = {
     url: abs(Astro.site, `/kharid-pit-mas/${product.slug}`),
   })),
 };
-const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پیت ماس پیام می‌دهم.");
+const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پیت ماس روسیه پیام می‌دهم.");
+const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفارش عمده پیت ماس روسیه پیام می‌دهم.");
 ---
 
 <Base
-  title="خرید پیت ماس | قیمت و فروش عمده | روسوپیت"
-  description="خرید پیت ماس سفید و سیاه برای نشا، گلخانه و باغ. گرید ریز تا درشت، بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری، ارسال به سراسر ایران. قیمت روی سایت نمونه است."
+  title="خرید پیت ماس روسیه | عمده و خرده | روسوپیت"
+  description="پیت ماس وارداتی روسیه برای نشا، گلخانه و باغچه. دانه‌بندی ریز تا درشت، بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری، سفارش خرده و عمده. قیمت روی سایت نمونه است."
   path="/"
-  keywords={["خرید پیت ماس", "پیت ماس عمده", "قیمت پیت ماس", "پیت ماس چیست", "پیت ماس گلخانه", "روسوپیت"]}
+  keywords={["خرید پیت ماس", "پیت ماس روسیه", "پیت ماس وارداتی", "پیت ماس عمده", "قیمت پیت ماس", "پیت ماس گلخانه", "روسوپیت"]}
   jsonLd={jsonLd}
 >
   <section class="container hero">
     <div class="rise">
-      <p class="kicker">{site.brand.name} · {site.brand.nameEn}</p>
-      <h1>خرید پیت ماس برای نشا، گلخانه و باغ</h1>
+      <p class="kicker">پیت ماس وارداتی روسیه</p>
+      <h1>پیت ماس روسیه برای گلخانه و باغچه</h1>
       <p class="lede">
-        {site.brand.tagline}. پیت ماس ماده‌ای آلی و الیافی است که طی هزاران سال از تجزیه آهسته خزه اسفاگنوم در مرداب‌های کم‌اکسیژن ساخته می‌شود.
-        در ایران بیشتر پایه بستر نشاست، نه لزوماً بستر اصلی هیدروپونیک. بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری را این‌جا می‌چینید؛ قیمت کارت‌ها نمونه است و قیمت روز را باید جدا بپرسید.
+        دانه‌بندی ریز، متوسط و درشت در بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری.
+        برای سینی نشا و سفارش عمده، یا برای گلدان خانگی. pH روی کارت‌ها بازه نوعی است، نه برگه آزمایش این محموله. قیمت‌ها نمونه‌اند؛ خرده از سبد، عمده با تلفن یا واتساپ.
       </p>
       <div class="btn-row">
-        <a class="btn btn-dark" href="/kharid-pit-mas">خرید پیت ماس</a>
-        <a class="btn btn-brass" href={`tel:${site.contact.mobileTel}`}>سفارش تلفنی</a>
-        <a class="btn btn-ghost" href="/gheymat-pit-mas">قیمت پیت ماس</a>
+        <a class="btn btn-dark" href="/kharid-pit-mas">مشاهده بسته‌ها</a>
+        <a class="btn btn-brass" href="/pit-mas-omde">سفارش عمده</a>
+        <a class="btn btn-ghost" href={wa}>واتساپ</a>
       </div>
     </div>
     <div class="hero-collage rise rise-2">
       <div class="hero-main">
-        <Photo id="hero-greenhouse-01" priority sizes="(min-width: 980px) 640px, 100vw" />
+        <Photo id="hero-greenhouse-01" priority sizes="(min-width: 1120px) 640px, 100vw" />
         <div class="float-card">
-          <strong>۶۲٫۸٪</strong>
-          <span>آب حجمی در مخلوط ۸۰٪ پیت + ۲۰٪ پرلیت؛ پژوهش ۲۰۲۳، نه آزمایش این کالا.</span>
+          <strong>روسیه</strong>
+          <span>پیت ماس وارداتی، بسته‌های ۷۰ تا ۳۰۰ لیتر، خرده و عمده.</span>
         </div>
       </div>
       <div class="hero-side">
@@ -57,11 +58,39 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پ�
     </div>
   </section>
 
-  <section class="container metrics" aria-label="نکات کلیدی">
-    <article class="metric"><b>نشا</b><span>بزرگ‌ترین کاربرد حرفه‌ای پیت در گلخانه‌های ایران</span></article>
-    <article class="metric"><b>۷۰ تا ۳۰۰</b><span>لیتر؛ حجم بسته‌های همین فروشگاه</span></article>
-    <article class="metric"><b>۲۰ تا ۵۰٪</b><span>سهم معمول پیت در بستر توت‌فرنگی، نه کل مخلوط</span></article>
-    <article class="metric"><b>سراسر ایران</b><span>{site.shipping.coverage}. کرایه جداست</span></article>
+  <section class="container trust-wrap" aria-label="مشخصات خرید">
+    <ul class="trust">
+      <li><b>روسیه</b><span>مبدأ پیت ماس وارداتی همین فروشگاه</span></li>
+      <li><b>ریز تا درشت</b><span>دانه‌بندی برای نشا، گلدان و تهویه</span></li>
+      <li><b>pH ۳٫۵ تا ۴٫۵</b><span>بازه نوعی پیت خام؛ آزمایش این بچ نیست</span></li>
+      <li><b>۷۰ · ۲۵۰ · ۳۰۰</b><span>لیتر. سفارش خرده و عمده</span></li>
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>برای کدام کار می‌خرید؟</h2>
+    </div>
+    <div class="audience">
+      <article class="audience-card">
+        <p class="kicker">گلخانه و عمده</p>
+        <h3>نشا، گروبگ و سفارش حجمی</h3>
+        <p>گرید، شهر و تعداد را با هم بگویید. حداقل گفت‌وگوی عمده روی سایت هنوز عدد نمونه است و قیمت همکاری بعد از آن اعلام می‌شود.</p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="/pit-mas-omde">پیت ماس عمده</a>
+          <a class="btn btn-ghost" href={waBulk}>واتساپ</a>
+        </div>
+      </article>
+      <article class="audience-card">
+        <p class="kicker">باغچه و خانه</p>
+        <h3>بسته کوچک برای آزمون و گلدان</h3>
+        <p>اگر گرید را هنوز امتحان نکرده‌اید از ۷۰ لیتر شروع کنید. خام برای نشا و بلوبری است؛ خنثی‌شده فقط pH را ملایم می‌کند و کود نیست.</p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="/kharid-pit-mas/pit-mas-sefid-riz-70">بسته ۷۰ لیتری</a>
+          <a class="btn btn-ghost" href="/kharid-pit-mas/pit-mas-khonsa-shode-70">نوع خنثی‌شده</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="container section">
@@ -69,7 +98,7 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پ�
       <h2>پیت ماس آماده سفارش</h2>
       <a href="/kharid-pit-mas">همه گریدها</a>
     </div>
-    <div class="grid-3">
+    <div class="grid-products">
       {products.map((product) => <ProductCard product={product} />)}
     </div>
   </section>

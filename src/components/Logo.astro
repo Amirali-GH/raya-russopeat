@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: "ink" | "cream";
+}
+
+const { tone = "ink" } = Astro.props;
+---
+
+<span class:list={["logo", `logo-${tone}`]}>
+  <img class="logo-mark" src={`/brand/mark-${tone}.svg`} alt="" width="44" height="63" />
+  <span class="logo-lock">
+    <img class="logo-word" src={`/brand/word-${tone}.svg`} alt="RUSOPEAT" width="148" height="24" />
+    <small>پیت ماس روسیه</small>
+  </span>
+</span>

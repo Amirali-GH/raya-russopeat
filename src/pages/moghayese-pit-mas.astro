@@ -69,7 +69,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <header class="container page-hero">
-    <p class="kicker">راهنمای خرید · روسوپیت</p>
+    <p class="kicker">راهنمای خرید · پیت ماس روسیه</p>
     <h1>مقایسه پیت ماس</h1>
     <p class="lede">
       پیت ماس سفید و سیاه، سه گرید، سه فرآوری، و این‌که پیت ماس یا کوکوپیت را کِی بردارید.
@@ -135,8 +135,21 @@ const jsonLd = [
     <div class="section-head">
       <h2>جدول مقایسه پیت ماس</h2>
     </div>
-    <p class="fine">در موبایل جدول را به چپ بکشید. ستون اول ثابت می‌ماند. شرح مزیت و عیب در کارت‌های بالاست.</p>
-    <div class="table-scroll">
+    <p class="fine scroll-hint">روی گوشی خلاصه هر ماده جدا آمده است. در عرض بزرگ‌تر، جدول ستونی همان اطلاعات را کنار هم می‌گذارد و ستون اول هنگام کشیدن جدول می‌ماند.</p>
+    <div class="cmp-mobile-list">
+      {compareItems.map((item) => (
+        <article class="cmp-mini">
+          <b>{item.name}</b>
+          <span>pH</span>
+          <span>{item.ph}</span>
+          <span>کاربرد</span>
+          <span>{item.use}</span>
+          <span>سطح قیمت</span>
+          <span class:list={["price-badge", priceClass(item.price)]}>{item.price}</span>
+        </article>
+      ))}
+    </div>
+    <div class="table-scroll cmp-desktop-table">
       <table class="cmp-table">
         <thead>
           <tr>

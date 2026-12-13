@@ -71,11 +71,11 @@ export const site = {
   pricesAreSample: true,
   brand: {
     name: "روسوپیت",
-    nameEn: "Rusopeat",
+    nameEn: "RUSOPEAT",
     legalName: "روسوپیت",
-    tagline: "بستر کشت سبک برای نشا، گلخانه و باغ",
+    tagline: "پیت ماس وارداتی روسیه برای نشا، گلخانه و باغچه",
     shortDescription:
-      "فروش پیت ماس سفید و سیاه در گریدهای ریز، متوسط و درشت، با بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری و ارسال به سراسر ایران.",
+      "پیت ماس سفید و سیاه وارداتی روسیه، دانه‌بندی ریز تا درشت، در بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری. سفارش خرده از سبد و سفارش عمده با تلفن یا واتساپ.",
   },
   contact: {
     isPlaceholder: true,
@@ -132,7 +132,7 @@ export const site = {
     { product: "فری‌پیت، ۷۰ لیتر (۱۸ کیلو)", price: "۶٬۹۰۰٬۰۰۰", perLiter: "حدود ۹۹ هزار", source: "تاریس" },
   ],
   seo: {
-    keywords: ["خرید پیت ماس", "پیت ماس عمده", "قیمت پیت ماس", "پیت ماس چیست", "پیت ماس گلخانه"],
+    keywords: ["خرید پیت ماس", "پیت ماس روسیه", "پیت ماس عمده", "قیمت پیت ماس", "پیت ماس چیست", "پیت ماس گلخانه"],
   },
   images: {
     og: "/images/rusopeat/hero-greenhouse-01-1280.webp",
@@ -393,4 +393,16 @@ export function getProductById(id: string): Product | undefined {
 
 export function featuredProducts(): Product[] {
   return site.products.filter((product) => product.featured);
+}
+
+/** Buyer-facing facts already stated on the product. pH is a typical range, not a lab sheet for this lot. */
+export function productFacts(product: Product) {
+  const neutral = product.treatment === "خنثی‌شده";
+  return {
+    origin: "روسیه",
+    fraction: product.grade,
+    ph: neutral ? "حدود ۵٫۵ تا ۶٫۵" : "حدود ۳٫۵ تا ۴٫۵",
+    phHint: "بازه نوعی، نه برگه این محموله",
+    ec: neutral ? "فقط تنظیم pH، کود نیست" : "بدون کود افزوده",
+  };
 }

@@ -33,10 +33,11 @@ const jsonLd = {
   <header class="container page-hero">
     <h1>خرید پیت ماس</h1>
     <p class="lede">
-      شش بسته برای نشا، گلدان، جزء گروبگ و آزمون گرید. حجم فروش لیتر است، چون وزن با رطوبت عوض می‌شود.
-      در آگهی برندهای دیگر، کیسه حدود ۳۰۰ لیتری را گاهی ۴۸ تا ۵۵ کیلو هم نوشته‌اند؛ آن وزن‌ها مال روسوپیت نیست.
+      شش بسته پیت ماس وارداتی روسیه برای نشا، گلدان، جزء گروبگ و آزمون گرید.
+      روی هر کارت مبدأ، دانه‌بندی و حجم را ببینید. pH بازه نوعی است، نه برگه آزمایش محموله.
+      حجم فروش لیتر است، چون وزن با رطوبت عوض می‌شود.
       {site.pricesAreSample && " قیمت روی کارت نمونه نمایشی است."}
-      {site.shipping.coverage}. {site.shipping.detail}
+      {site.shipping.coverage}.
     </p>
     <Photo id="product-bags-lineup-studio-01" class="wide-photo" sizes="(min-width: 980px) 1100px, 100vw" />
     <div class="filters" role="toolbar" aria-label="فیلتر گرید">
@@ -49,16 +50,21 @@ const jsonLd = {
       <button type="button" data-filter="درشت" aria-pressed="false">درشت</button>
     </div>
   </header>
-  <div class="container grid-3" style="padding-bottom:2.5rem">
-    {site.products.map((product) => <ProductCard product={product} />)}
+  <div class="container" style="padding-bottom:2.5rem">
+    <p id="filter-empty" class="empty-panel" hidden>با این فیلتر بسته‌ای در فهرست نیست. فیلتر را روی «همه» بگذارید یا برای عمده پیام بدهید.</p>
+    <div class="grid-3">
+      {site.products.map((product) => <ProductCard product={product} />)}
+    </div>
   </div>
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
     const cards = document.querySelectorAll<HTMLElement>("[data-product-card]");
+    const empty = document.getElementById("filter-empty");
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         const key = button.dataset.filter || "all";
         buttons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+        let shown = 0;
         cards.forEach((card) => {
           const ok =
             key === "all" ||
@@ -66,7 +72,9 @@ const jsonLd = {
             card.dataset.grade === key ||
             card.dataset.treatment === key;
           card.toggleAttribute("hidden", !ok);
+          if (ok) shown += 1;
         });
+        if (empty) empty.hidden = shown > 0;
       });
     });
   </script>

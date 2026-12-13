@@ -22,35 +22,44 @@ const jsonLd = { "@type": "ContactPage", name: `تماس با ${site.brand.name}
 >
   <header class="container page-hero">
     <h1>سفارش و تماس</h1>
-    <p class="lede">پرداخت آنلاین از سبد و درگاه زرین‌پال انجام می‌شود. این فرم برای استعلام و سفارش تلفنی است و خودش پول نمی‌گیرد.</p>
+    <p class="lede">پرداخت آنلاین از سبد و درگاه زرین‌پال انجام می‌شود. این فرم برای استعلام خرده و عمده است و خودش پول نمی‌گیرد.</p>
   </header>
   <section class="container section grid-2">
     <form id="inquiry-form" class="form-grid panel">
+      <h2>درخواست سفارش</h2>
       <input type="hidden" name="kind" value="order" />
       <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
-      <label><span>نام</span><input name="name" required autocomplete="name" /></label>
-      <label><span>موبایل</span><input name="phone" required inputmode="tel" autocomplete="tel" /></label>
-      <label><span>کالا</span>
-        <select name="product">
-          {site.products.map((product) => <option value={product.name}>{product.name}</option>)}
-          <option value="عمده / نامشخص">عمده یا هنوز نامشخص</option>
-        </select>
-      </label>
-      <label><span>تعداد</span><input name="quantity" inputmode="numeric" /></label>
+      <div class="form-grid two">
+        <label><span>نام</span><input name="name" required autocomplete="name" /></label>
+        <label><span>موبایل</span><input class="ltr" name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
+      </div>
+      <div class="form-grid two">
+        <label><span>کالا</span>
+          <select name="product">
+            {site.products.map((product) => <option value={product.name}>{product.name}</option>)}
+            <option value="عمده / نامشخص">عمده یا هنوز نامشخص</option>
+          </select>
+        </label>
+        <label><span>تعداد</span><input class="ltr" name="quantity" inputmode="numeric" /></label>
+      </div>
       <label><span>پیام</span><textarea name="message" required placeholder="شهر، نوع کشت و زمان لازم"></textarea></label>
-      <p id="inquiry-alert" class="alert" hidden></p>
+      <p id="inquiry-alert" class="alert" role="alert" hidden></p>
       <button class="btn btn-dark" type="submit">ثبت درخواست</button>
+      <p class="fine form-note">اگر فرم خطا داد، همان متن را تلفنی یا در واتساپ بفرستید. شماره و نشانی فعلی نمونه‌اند.</p>
     </form>
     <aside class="panel contact-list">
       <h2>راه‌های مستقیم</h2>
-      <p><a class="btn btn-dark" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
-      <p>تلفن ثابت: {site.contact.phoneDisplay}</p>
-      <p><a href={wa}>واتساپ</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
-      <p><a href={telegramHref(site.contact.telegram)}>تلگرام</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
-      <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+      <div class="contact-actions">
+        <a class="btn btn-dark" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a>
+        <a class="btn btn-wa" href={wa}>واتساپ</a>
+        <a class="btn btn-tg" href={telegramHref(site.contact.telegram)}>تلگرام</a>
+      </div>
+      {site.contact.isPlaceholder && <p><span class="placeholder-tag">نمونه</span> شماره‌ها و نشانی هنوز جای‌نگهدارند.</p>}
+      <p>تلفن ثابت: <bdi dir="ltr">{site.contact.phoneDisplay}</bdi></p>
+      <p><a href={`mailto:${site.contact.email}`}><bdi dir="ltr">{site.contact.email}</bdi></a></p>
       <p>{site.contact.address}</p>
       <p class="fine">{site.contact.hours}. {site.contact.mapNote}</p>
-      <p><a href="/pardakht">اگر سبد را چیده‌اید، بروید به پرداخت</a></p>
+      <p><a class="text-link" href="/pardakht">اگر سبد را چیده‌اید، بروید به پرداخت</a></p>
     </aside>
   </section>
 </Base>
