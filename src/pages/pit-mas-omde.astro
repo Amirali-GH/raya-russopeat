@@ -2,6 +2,7 @@
 export const prerender = true;
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
+import People from "../components/People.astro";
 import { site } from "../data/site";
 import { faNum, whatsappHref } from "../lib/format";
 
@@ -9,7 +10,7 @@ const crumbs = [
   { name: "خانه", path: "/" },
   { name: "پیت ماس عمده", path: "/pit-mas-omde" },
 ];
-const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ماس عمده پیام می‌دهم.");
+const waText = "سلام، برای استعلام پیت ماس عمده پیام می‌دهم.";
 ---
 
 <Base
@@ -26,8 +27,14 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ما�
       حداقل گفت‌وگو در این پیش‌نمایش {faNum(site.commerce.wholesaleMinPacks)} بسته است و این عدد سیاست نمونه است؛ در پیکربندی عوضش کنید.
     </p>
     <div class="btn-row">
-      <a class="btn btn-dark" href={wa}>درخواست در واتساپ</a>
-      <a class="btn btn-ghost" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a>
+      {
+        site.contact.people.map((person) => (
+          <a class="btn btn-dark" href={whatsappHref(person.whatsapp, waText)}>
+            واتساپ {person.name}
+          </a>
+        ))
+      }
+      <a class="btn btn-ghost" href="/sefaresh">فرم استعلام</a>
     </div>
   </header>
   <section class="container section">
@@ -47,16 +54,13 @@ const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ما�
     </p>
     <h2>چه چیزی را عمده می‌فروشیم؟</h2>
     <ul>
-      <li>همان گریدهای خرده: سفید ریز، متوسط و درشت، سیاه، و خنثی‌شده. قیمت همکاری بعد از تعداد اعلام می‌شود.</li>
+      <li>همان بسته‌های فهرست: پیت ماس سیاه متوسط و پیت ماس خنثی‌شده. پیت ماس سفید در فروش فعلی نیست. قیمت بعد از تعداد و شهر اعلام می‌شود.</li>
       <li>برگه pH و EC هر بچ را اگر صاحب کالا داشته باشد باید جدا به فایل فروشگاه اضافه کند. آگهی‌های بازار از EC حدود ۰٫۳۵ تا ۱٫۸ و pH حدود ۵ تا ۶٫۵ پراکنده‌اند و این پراکندگی خودش دلیل خواستن آنالیز است. روسوپیت هنوز چنین برگه‌ای نگذاشته.</li>
       <li>پرلیت داخلی کمتر از ارز تکان می‌خورد. اگر مخلوط آماده می‌خواهید، بگویید تا نسبت را با شما تنظیم کنیم؛ نسبت آماده را بدون آزمایش آب شما روی کیسه حک نمی‌کنیم.</li>
     </ul>
     <h2>حمل</h2>
     <p>{site.shipping.coverage}. {site.shipping.detail} پیت حجیم است و کرایه بخش جدی قیمت تمام‌شده می‌شود، پس شهر را در همان پیام اول بنویسید.</p>
-    <div class="btn-row">
-      <a class="btn btn-dark" href={wa}>درخواست عمده در واتساپ</a>
-      <a class="btn btn-ghost" href="/sefaresh">فرم سفارش</a>
-    </div>
+    <People />
   </section>
   <section class="container section">
     <h2>فرم کوتاه عمده</h2>

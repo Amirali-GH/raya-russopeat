@@ -28,6 +28,11 @@ export function productPath(slug: string): string {
   return `/kharid-pit-mas/${slug}`;
 }
 
+export function inquiryPath(productName?: string): string {
+  if (!productName) return "/sefaresh";
+  return `/sefaresh?product=${encodeURIComponent(productName)}`;
+}
+
 export function whatsappHref(e164: string, text?: string): string {
   const base = `https://wa.me/${e164.replace(/\D/g, "")}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;

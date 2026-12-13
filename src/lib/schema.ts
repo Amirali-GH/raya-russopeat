@@ -1,13 +1,11 @@
 import { site, type Product } from "../data/site";
 import { bagPhotoId } from "../data/photo-alts";
-import { productPath } from "./format";
-
 export function originOf(siteUrl: URL | undefined): string {
-  return (siteUrl ?? new URL("https://rusopeat.example")).origin;
+  return (siteUrl ?? new URL("https://russopeat.com")).origin;
 }
 
 export function abs(siteUrl: URL | undefined, path: string): string {
-  return new URL(path, siteUrl ?? "https://rusopeat.example").href;
+  return new URL(path, siteUrl ?? "https://russopeat.com").href;
 }
 
 export function storeNode(siteUrl: URL | undefined) {
@@ -19,8 +17,15 @@ export function storeNode(siteUrl: URL | undefined) {
     legalName: site.brand.legalName,
     description: site.brand.shortDescription,
     url: origin + "/",
-    telephone: site.contact.mobileTel,
-    email: site.contact.email,
+    telephone: site.contact.people.map((person) => person.mobileTel),
+    contactPoint: site.contact.people.map((person) => ({
+      "@type": "ContactPoint",
+      telephone: person.mobileTel,
+      name: person.name,
+      contactType: "sales",
+      availableLanguage: ["fa"],
+      url: abs(siteUrl, "/sefaresh"),
+    })),
     image: abs(siteUrl, site.images.og),
     logo: abs(siteUrl, "/brand/logo.svg"),
     address: {
@@ -32,7 +37,7 @@ export function storeNode(siteUrl: URL | undefined) {
     },
     areaServed: { "@type": "Country", "name": "IR" },
     currenciesAccepted: "IRR",
-    paymentAccepted: "Zarinpal, Telephone",
+    paymentAccepted: "Telephone",
     inLanguage: "fa",
   };
 }
@@ -72,7 +77,6 @@ export function breadcrumbNode(
 }
 
 export function productNode(siteUrl: URL | undefined, product: Product) {
-  const url = abs(siteUrl, productPath(product.slug));
   return {
     "@type": "Product",
     name: product.name,
@@ -90,9 +94,7 @@ export function productNode(siteUrl: URL | undefined, product: Product) {
     ],
     offers: {
       "@type": "Offer",
-      url,
-      priceCurrency: "IRR",
-      price: String(product.priceToman * 10),
+      url: abs(siteUrl, "/sefaresh"),
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": `${originOf(siteUrl)}/#store` },

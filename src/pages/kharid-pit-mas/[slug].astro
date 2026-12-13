@@ -3,9 +3,10 @@ export const prerender = true;
 import Base from "../../layouts/Base.astro";
 import Photo from "../../components/Photo.astro";
 import ProductCard from "../../components/ProductCard.astro";
+import People from "../../components/People.astro";
 import { bagPhotoId } from "../../data/photo-alts";
 import { getProduct, productFacts, site } from "../../data/site";
-import { faNum, formatToman, productPath, whatsappHref } from "../../lib/format";
+import { faNum, inquiryPath, productPath } from "../../lib/format";
 import { productNode } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -18,7 +19,6 @@ if (!product) {
 }
 const related = site.products.filter((item) => item.id !== product.id).slice(0, 3);
 const facts = productFacts(product);
-const wa = whatsappHref(site.contact.whatsapp, `سلام، برای استعلام عمده ${product.name} پیام می‌دهم.`);
 const crumbs = [
   { name: "خانه", path: "/" },
   { name: "خرید پیت ماس", path: "/kharid-pit-mas" },
@@ -43,30 +43,20 @@ const crumbs = [
       />
     </div>
     <div class="buybox">
-      <p class="kicker">{product.color} · گرید {product.grade} · {product.treatment}</p>
+      <p class="kicker">گرید {product.grade} · {product.treatment}</p>
       <h1>{product.name}</h1>
-      <p class="price">
-        {formatToman(product.priceToman)}
-        {site.pricesAreSample && <small>قیمت نمونه نمایشی، نه قیمت قطعی روسوپیت</small>}
-      </p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href={inquiryPath(product.name)}>استعلام قیمت</a>
+      </div>
       <dl class="fact-grid">
         <div><dt>مبدأ</dt><dd>{facts.origin}</dd></div>
         <div><dt>دانه‌بندی</dt><dd>{facts.fraction}</dd></div>
         <div><dt>حجم</dt><dd>{faNum(product.volumeLiters)} لیتر</dd></div>
         <div><dt>pH</dt><dd>{facts.ph}<small>{facts.phHint}</small></dd></div>
         <div><dt>EC</dt><dd>{facts.ec}</dd></div>
-        <div><dt>نوع</dt><dd>{product.color}، {product.treatment}</dd></div>
+        <div><dt>نوع</dt><dd>{product.treatment === "خنثی‌شده" ? "خنثی‌شده" : `${product.color}، ${product.treatment}`}</dd></div>
       </dl>
-      <div class="qty" aria-label="تعداد بسته">
-        <button type="button" data-qty-dec aria-label="کم کردن">−</button>
-        <input class="ltr" data-qty value="1" inputmode="numeric" min="1" max="200" aria-label="تعداد" />
-        <button type="button" data-qty-inc aria-label="افزودن">+</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-dark" type="button" data-add data-id={product.id}>افزودن به سبد</button>
-        <a class="btn btn-wa" href={wa}>استعلام عمده</a>
-        <a class="btn btn-ghost" href={`tel:${site.contact.mobileTel}`}>سفارش تلفنی</a>
-      </div>
+      <People compact />
       <p class="fine">{product.phNote}</p>
       <p class="fine">شناسه {product.sku}. {site.shipping.coverage}. {site.shipping.detail}</p>
     </div>

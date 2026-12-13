@@ -2,13 +2,14 @@
 export const prerender = true;
 import Base from "../layouts/Base.astro";
 import Photo from "../components/Photo.astro";
+import People from "../components/People.astro";
 import { site } from "../data/site";
 
 const crumbs = [
   { name: "خانه", path: "/" },
   { name: "درباره", path: "/darbare-ma" },
 ];
-const jsonLd = { "@type": "AboutPage", name: `درباره ${site.brand.name}`, about: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` } };
+const jsonLd = { "@type": "AboutPage", name: `درباره ${site.brand.name}`, about: { "@id": `${Astro.site ?? "https://russopeat.com"}/#store` } };
 ---
 
 <Base
@@ -21,14 +22,14 @@ const jsonLd = { "@type": "AboutPage", name: `درباره ${site.brand.name}`, 
   <header class="container page-hero">
     <h1>درباره {site.brand.name}</h1>
     <p class="lede">
-      {site.brand.name} (RUSOPEAT) فروش پیت ماس وارداتی روسیه است. متن پایین معرفی نمونه است، نه تاریخچه واقعی.
+      {site.brand.name} (RUSSOPEAT) فروش پیت ماس وارداتی روسیه است. متن پایین معرفی نمونه است، نه تاریخچه واقعی.
       سال تأسیس، نمایندگی رسمی و گواهی کیفیت را تا وقتی سند نداشته باشید به این صفحه اضافه نکنید.
     </p>
   </header>
   <section class="container section prose">
     <h2>چه می‌فروشیم</h2>
     <p>
-      پیت ماس سفید و سیاه وارداتی روسیه، در دانه‌بندی ریز تا درشت، خام یا با pH تنظیم‌شده، در بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری.
+      در فهرست فعلی، پیت ماس سیاه متوسط و پیت ماس خنثی‌شده وارداتی روسیه است. پیت ماس سفید به‌عنوان کالا عرضه نمی‌شود.
       مخاطب، هم گلخانه‌ای است که سینی نشا پر می‌کند و هم کسی که برای گلدان و باغچه بسته کوچک می‌خواهد.
       {site.shipping.coverage}.
     </p>
@@ -42,10 +43,10 @@ const jsonLd = { "@type": "AboutPage", name: `درباره ${site.brand.name}`, 
       <Photo id="trust-nursery-01" sizes="(min-width: 720px) 46vw, 100vw" />
       <Photo id="trust-delivery-loading-01" sizes="(min-width: 720px) 46vw, 100vw" />
     </div>
-    <h2>تماس نمونه</h2>
+    <h2>تماس</h2>
     <p>{site.contact.address}</p>
-    <p>تلفن {site.contact.phoneDisplay} · موبایل {site.contact.mobileDisplay} · {site.contact.email}</p>
-    <p class="fine">{site.contact.isPlaceholder ? "این نشانی و شماره‌ها جای‌نگهدارند." : ""} ساعت پاسخگویی نمونه: {site.contact.hours}</p>
+    <People />
+    <p class="fine">ساعت پاسخگویی: {site.contact.hours}. {site.contact.mapNote}</p>
     <h2>عکس‌ها</h2>
     <p>فایل‌های اصلی در آرشیو عکس روسوپیت هستند و نسخه وب به‌صورت WebP و AVIF در <code>public/images/rusopeat</code> ساخته شده است. عرض فایل از ۱۶۰۰ پیکسل بیشتر نیست.</p>
   </section>

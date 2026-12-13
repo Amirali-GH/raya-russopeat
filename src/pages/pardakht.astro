@@ -1,55 +1,30 @@
 ---
 export const prerender = true;
 import Base from "../layouts/Base.astro";
+import People from "../components/People.astro";
 import { site } from "../data/site";
 
 const crumbs = [
   { name: "خانه", path: "/" },
-  { name: "سبد", path: "/sabad" },
-  { name: "پرداخت", path: "/pardakht" },
+  { name: "ارتباط با ما", path: "/sefaresh" },
 ];
 ---
 
 <Base
-  title="پرداخت سفارش"
-  description={`پرداخت سفارش ${site.brand.name} از درگاه زرین‌پال. بدون تأیید درگاه، وضعیت پرداخت‌شده نشان داده نمی‌شود.`}
+  title="استعلام به‌جای پرداخت"
+  description={`پرداخت آنلاین ${site.brand.name} فعال نیست. سفارش با استعلام قیمت انجام می‌شود.`}
   path="/pardakht"
   robots="noindex,follow"
   crumbs={crumbs}
 >
   <header class="container page-hero">
-    <h1>پرداخت</h1>
-    <p class="lede">مبلغ را سرور از فهرست کالا حساب می‌کند، نه از عددی که مرورگر بفرستد. بعد از ساخت درخواست، به صفحه زرین‌پال می‌روید.</p>
+    <h1>پرداخت آنلاین فعال نیست</h1>
+    <p class="lede">مبلغی از این صفحه گرفته نمی‌شود. برای قیمت و هماهنگی ارسال به ارتباط با ما بروید.</p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="/sefaresh">ارتباط با ما</a>
+    </div>
   </header>
-  <section class="container section grid-2">
-    <form id="pay-form" class="form-grid panel" data-tel={site.contact.mobileTel} data-phone={site.contact.mobileDisplay}>
-      <div id="pay-summary"></div>
-      <h2>مشخصات گیرنده</h2>
-      <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
-      <div class="form-grid two">
-        <label><span>نام و نام خانوادگی</span><input name="name" required autocomplete="name" /></label>
-        <label><span>موبایل</span><input class="ltr" name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
-      </div>
-      <label><span>شهر</span><input name="city" required autocomplete="address-level2" /></label>
-      <label><span>نشانی</span><textarea name="address" required autocomplete="street-address"></textarea></label>
-      <label><span>یادداشت</span><textarea name="note" placeholder="اختیاری؛ گرید یا ساعت تحویل"></textarea></label>
-      {site.payment.sandbox && (
-        <p class="alert">
-          درگاه روی سندباکس زرین‌پال است و شناسه پذیرنده فعلی آزمایشی است. به صفحه آزمایشی زرین‌پال منتقل می‌شوید و پول واقعی گرفته نمی‌شود.
-          برای فروش واقعی، شناسه پذیرنده را در پیکربندی بگذارید و sandbox را خاموش کنید.
-        </p>
-      )}
-      <p id="pay-alert" class="alert" role="alert" hidden></p>
-      <button class="btn btn-dark" type="submit">انتقال به درگاه زرین‌پال</button>
-      <p class="fine">اگر درگاه خطا بدهد، هیچ پرداختی ثبت نمی‌شود. راه دیگر: <a href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a></p>
-    </form>
-    <aside class="panel">
-      <h2>قبل از پرداخت</h2>
-      <ul>
-        <li>{site.shipping.detail}</li>
-        <li>{site.pricesAreSample ? "قیمت کالاها نمونه نمایشی است." : "قیمت از پیکربندی فروشگاه خوانده می‌شود."}</li>
-        <li>{site.policies.returns}</li>
-      </ul>
-    </aside>
+  <section class="container section">
+    <People />
   </section>
 </Base>

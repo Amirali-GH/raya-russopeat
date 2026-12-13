@@ -18,8 +18,8 @@ const jsonLd = {
     url: abs(Astro.site, `/kharid-pit-mas/${product.slug}`),
   })),
 };
-const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پیت ماس روسیه پیام می‌دهم.");
-const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفارش عمده پیت ماس روسیه پیام می‌دهم.");
+const waText = "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.";
+const people = site.contact.people;
 ---
 
 <Base
@@ -34,13 +34,13 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
       <p class="kicker">پیت ماس وارداتی روسیه</p>
       <h1>پیت ماس روسیه برای گلخانه و باغچه</h1>
       <p class="lede">
-        دانه‌بندی ریز، متوسط و درشت در بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری.
-        برای سینی نشا و سفارش عمده، یا برای گلدان خانگی. pH روی کارت‌ها بازه نوعی است، نه برگه آزمایش این محموله. قیمت‌ها نمونه‌اند؛ خرده از سبد، عمده با تلفن یا واتساپ.
+        پیت ماس سیاه و خنثی‌شده، برای سینی نشا، گلخانه و باغچه.
+        pH روی کارت‌ها بازه نوعی است، نه برگه آزمایش این محموله. قیمت روی سایت نیست و با استعلام از مهندس عبداللهی یا مهندس غفاری اعلام می‌شود.
       </p>
       <div class="btn-row">
         <a class="btn btn-dark" href="/kharid-pit-mas">مشاهده بسته‌ها</a>
         <a class="btn btn-brass" href="/pit-mas-omde">سفارش عمده</a>
-        <a class="btn btn-ghost" href={wa}>واتساپ</a>
+        <a class="btn btn-ghost" href="/sefaresh">ارتباط با ما</a>
       </div>
     </div>
     <div class="hero-collage rise rise-2">
@@ -48,7 +48,7 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
         <Photo id="hero-greenhouse-01" priority sizes="(min-width: 1120px) 640px, 100vw" />
         <div class="float-card">
           <strong>روسیه</strong>
-          <span>پیت ماس وارداتی، بسته‌های ۷۰ تا ۳۰۰ لیتر، خرده و عمده.</span>
+          <span>پیت ماس وارداتی. قیمت با استعلام، برای گلخانه و باغچه.</span>
         </div>
       </div>
       <div class="hero-side">
@@ -61,9 +61,9 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
   <section class="container trust-wrap" aria-label="مشخصات خرید">
     <ul class="trust">
       <li><b>روسیه</b><span>مبدأ پیت ماس وارداتی همین فروشگاه</span></li>
-      <li><b>ریز تا درشت</b><span>دانه‌بندی برای نشا، گلدان و تهویه</span></li>
+      <li><b>ریز و متوسط</b><span>دانه‌بندی بسته‌های همین فروشگاه</span></li>
       <li><b>pH ۳٫۵ تا ۴٫۵</b><span>بازه نوعی پیت خام؛ آزمایش این بچ نیست</span></li>
-      <li><b>۷۰ · ۲۵۰ · ۳۰۰</b><span>لیتر. سفارش خرده و عمده</span></li>
+      <li><b>۷۰ و ۲۵۰</b><span>لیتر. سفارش با استعلام قیمت</span></li>
     </ul>
   </section>
 
@@ -75,10 +75,11 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
       <article class="audience-card">
         <p class="kicker">گلخانه و عمده</p>
         <h3>نشا، گروبگ و سفارش حجمی</h3>
-        <p>گرید، شهر و تعداد را با هم بگویید. حداقل گفت‌وگوی عمده روی سایت هنوز عدد نمونه است و قیمت همکاری بعد از آن اعلام می‌شود.</p>
+        <p>گرید، شهر و تعداد را بگویید تا قیمت روز اعلام شود. گفت‌وگوی عمده از هر دو شماره فروش باز است.</p>
         <div class="btn-row">
           <a class="btn btn-dark" href="/pit-mas-omde">پیت ماس عمده</a>
-          <a class="btn btn-ghost" href={waBulk}>واتساپ</a>
+          <a class="btn btn-ghost" href={whatsappHref(people[0].whatsapp, waText)}>واتساپ {people[0].name}</a>
+          <a class="btn btn-ghost" href={whatsappHref(people[1].whatsapp, waText)}>واتساپ {people[1].name}</a>
         </div>
       </article>
       <article class="audience-card">
@@ -86,8 +87,8 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
         <h3>بسته کوچک برای آزمون و گلدان</h3>
         <p>اگر گرید را هنوز امتحان نکرده‌اید از ۷۰ لیتر شروع کنید. خام برای نشا و بلوبری است؛ خنثی‌شده فقط pH را ملایم می‌کند و کود نیست.</p>
         <div class="btn-row">
-          <a class="btn btn-dark" href="/kharid-pit-mas/pit-mas-sefid-riz-70">بسته ۷۰ لیتری</a>
-          <a class="btn btn-ghost" href="/kharid-pit-mas/pit-mas-khonsa-shode-70">نوع خنثی‌شده</a>
+          <a class="btn btn-dark" href="/kharid-pit-mas/pit-mas-khonsa-shode-70">خنثی‌شده، ۷۰ لیتر</a>
+          <a class="btn btn-ghost" href="/kharid-pit-mas/pit-mas-siah-motevaset-250">سیاه، ۲۵۰ لیتر</a>
         </div>
       </article>
     </div>
@@ -160,7 +161,7 @@ const waBulk = whatsappHref(site.contact.whatsapp, "سلام، برای سفار
       </p>
       <div class="btn-row">
         <a class="btn btn-brass" href="/pit-mas-omde">پیت ماس عمده</a>
-        <a class="btn btn-line" href={wa}>واتساپ</a>
+        <a class="btn btn-line" href="/sefaresh">استعلام قیمت</a>
       </div>
     </div>
   </section>

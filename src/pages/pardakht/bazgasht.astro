@@ -1,8 +1,7 @@
 ---
 export const prerender = false;
 import Base from "../../layouts/Base.astro";
-import { site } from "../../data/site";
-import { faNum, formatToman } from "../../lib/format";
+import { faNum } from "../../lib/format";
 import { getOrder } from "../../lib/orders";
 
 const id = Astro.url.searchParams.get("order") || "";
@@ -35,13 +34,12 @@ const title = paid ? "پرداخت تأیید شد" : "پرداخت تأیید �
       <p>شماره سفارش: {order.id}</p>
       <ul class="plain-list">
         {order.lines.map((line) => (
-          <li><span>{line.name} × {faNum(line.qty)}</span><span>{formatToman(line.unitToman * line.qty)}</span></li>
+          <li><span>{line.name} × {faNum(line.qty)}</span></li>
         ))}
       </ul>
-      <p class="cart-total"><span>مبلغ کالا</span><strong>{formatToman(order.amountToman)}</strong></p>
       <p>گیرنده: {order.customer.name} · {order.customer.phone} · {order.customer.city}</p>
-      {site.pricesAreSample && <p class="fine">این مبلغ بر اساس قیمت نمونه محاسبه شده، نه تعرفه قطعی فروشگاه.</p>}
+      <p class="fine">مبلغ روی سایت نشان داده نمی‌شود. برای پیگیری با فروش تماس بگیرید.</p>
     </section>
   )}
-  <p class="container"><a href={`tel:${site.contact.mobileTel}`}>تماس با {site.brand.name}</a> · <a href="/kharid-pit-mas">بازگشت به خرید</a></p>
+  <p class="container"><a href="/sefaresh">ارتباط با ما</a> · <a href="/kharid-pit-mas">بازگشت به خرید</a></p>
 </Base>

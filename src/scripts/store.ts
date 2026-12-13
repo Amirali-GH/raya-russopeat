@@ -2,7 +2,6 @@ type CatalogProduct = {
   id: string;
   slug: string;
   name: string;
-  priceToman: number;
   volumeLiters: number;
   grade: string;
   color: string;
@@ -131,7 +130,7 @@ function lineRows() {
     .map((line) => {
       const product = productById(line.id);
       if (!product) return null;
-      return { ...line, product, lineTotal: product.priceToman * line.qty };
+      return { ...line, product };
     })
     .filter((row): row is NonNullable<typeof row> => row !== null);
 }
@@ -157,12 +156,8 @@ export function renderCartPage() {
     </div>`;
     return;
   }
-  const total = rows.reduce((sum, row) => sum + row.lineTotal, 0);
-  const sample = catalog().pricesAreSample
-    ? `<p class="sample-note">مبلغ‌ها قیمت نمونه هستند و در فایل پیکربندی عوض می‌شوند. کرایه حمل جداست.</p>`
-    : "";
   root.innerHTML = `
-    ${sample}
+    <p class="sample-note">قیمت روی سایت نیست. برای همین کالاها از صفحه ارتباط با ما استعلام بگیرید.</p>
     <div class="cart-table" role="table" aria-label="سبد خرید">
       ${rows
         .map(
@@ -176,19 +171,14 @@ export function renderCartPage() {
               <span>${faNum(row.qty)}</span>
               <button type="button" data-line-inc="${row.product.id}" aria-label="افزودن">+</button>
             </div>
-            <strong>${toman(row.lineTotal)}</strong>
             <button type="button" class="text-btn" data-line-remove="${row.product.id}">حذف</button>
           </div>`,
         )
         .join("")}
     </div>
-    <div class="cart-total">
-      <span>جمع کالا، بدون کرایه</span>
-      <strong>${toman(total)}</strong>
-    </div>
     <div class="btn-row">
-      <a class="btn btn-dark" href="/pardakht">ادامه و پرداخت</a>
-      <a class="btn btn-ghost" href="/kharid-pit-mas">افزودن کالا</a>
+      <a class="btn btn-dark" href="/sefaresh">استعلام قیمت</a>
+      <a class="btn btn-ghost" href="/kharid-pit-mas">بازگشت به بسته‌ها</a>
     </div>`;
 
   root.onclick = (event) => {
@@ -228,13 +218,11 @@ export function renderCheckout() {
     summary.innerHTML = `<div class="empty-panel"><h2>سبدی برای پرداخت نیست</h2><p>اول بسته را انتخاب کنید. اگر عجله دارید، تلفنی سفارش دهید.</p><div class="btn-row"><a class="btn btn-dark" href="/sabad">بازگشت به سبد</a><a class="btn btn-ghost" href="/kharid-pit-mas">مشاهده بسته‌ها</a><a class="btn btn-ghost" href="tel:${tel}">تماس ${escapeHtml(phone)}</a></div></div>`;
     return;
   }
-  const total = rows.reduce((sum, row) => sum + row.lineTotal, 0);
   summary.innerHTML = `
     <ul class="plain-list">
-      ${rows.map((row) => `<li><span>${escapeHtml(row.product.name)} × ${faNum(row.qty)}</span><span>${toman(row.lineTotal)}</span></li>`).join("")}
+      ${rows.map((row) => `<li><span>${escapeHtml(row.product.name)} × ${faNum(row.qty)}</span></li>`).join("")}
     </ul>
-    <p class="cart-total"><span>مبلغ قابل پرداخت</span><strong>${toman(total)}</strong></p>
-    <p class="muted">کرایه حمل در این مبلغ نیست. ${catalog().pricesAreSample ? "قیمت‌ها نمونه هستند." : ""}</p>`;
+    <p class="muted">پرداخت آنلاین فعال نیست. برای همین فهرست از صفحه ارتباط با ما استعلام بگیرید.</p>`;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -302,12 +290,21 @@ const inquiryForm = () => {
           message: String(data.get("message") || ""),
         }),
       });
-      const body = (await response.json()) as { ok?: boolean; message?: string; whatsapp?: string };
+      const body = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+        whatsapp?: string;
+        whatsapps?: { name: string; href: string }[];
+      };
       if (alertBox) {
         alertBox.hidden = false;
         alertBox.classList.toggle("alert-ok", Boolean(body.ok));
+        const links = (body.whatsapps || [])
+          .map((item) => ` <a href="${escapeHtml(item.href)}">واتساپ ${escapeHtml(item.name)}</a>`)
+          .join("");
+        const legacy = body.whatsapp ? ` <a href="${escapeHtml(body.whatsapp)}">ادامه در واتساپ</a>` : "";
         alertBox.innerHTML = body.ok
-          ? `${escapeHtml(body.message || "")}${body.whatsapp ? ` <a href="${escapeHtml(body.whatsapp)}">ادامه در واتساپ</a>` : ""}`
+          ? `${escapeHtml(body.message || "")}${links}${legacy}`
           : escapeHtml(body.message || "ثبت درخواست انجام نشد.");
       }
       if (body.ok) form.reset();

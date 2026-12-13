@@ -1,4 +1,4 @@
-# روسوپیت (Rusopeat)
+# روسوپیت (RUSSOPEAT)
 
 فروشگاه ایستای پیت ماس، با سرور کوچک Node برای سبد و درگاه زرین‌پال. زبان صفحه فارسی و راست‌به‌چپ است. فونت Vazirmatn از بسته نصب می‌شود و به CDN وابسته نیست.
 
@@ -20,7 +20,7 @@ HOST=0.0.0.0 PORT=4321 npm start
 
 همه چیزهای تجاری در `src/data/site.ts` است:
 
-- نام برند (الان: روسوپیت / Rusopeat)
+- نام برند (الان: روسوپیت / RUSSOPEAT)
 - تلفن، واتساپ، تلگرام، ایمیل، نشانی و `contact.isPlaceholder`
 - قیمت هر کالا و `pricesAreSample`
 - `payment.merchantId` و `payment.sandbox`

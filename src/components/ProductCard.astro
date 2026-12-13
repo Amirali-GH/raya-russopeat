@@ -1,16 +1,15 @@
 ---
 import type { Product } from "../data/site";
-import { productFacts, site } from "../data/site";
+import { productFacts } from "../data/site";
 import { bagPhotoId } from "../data/photo-alts";
 import Photo from "./Photo.astro";
-import { faNum, formatToman, productPath, whatsappHref } from "../lib/format";
+import { faNum, inquiryPath } from "../lib/format";
 
 interface Props {
   product: Product;
 }
 const { product } = Astro.props;
 const facts = productFacts(product);
-const wa = whatsappHref(site.contact.whatsapp, `سلام، برای استعلام عمده ${product.name} پیام می‌دهم.`);
 ---
 
 <article
@@ -20,7 +19,7 @@ const wa = whatsappHref(site.contact.whatsapp, `سلام، برای استعلا
   data-grade={product.grade}
   data-treatment={product.treatment}
 >
-  <a class="card-link" href={productPath(product.slug)}>
+  <a class="card-link" href={`/kharid-pit-mas/${product.slug}`}>
     <div class="product-photo ratio-1">
       <Photo
         id={bagPhotoId(product.volumeLiters)}
@@ -36,12 +35,5 @@ const wa = whatsappHref(site.contact.whatsapp, `سلام، برای استعلا
     <h3>{product.name}</h3>
     <p class="meta">{product.excerpt}</p>
   </a>
-  <div class="card-foot">
-    <p class="price">
-      {formatToman(product.priceToman)}
-      {site.pricesAreSample && <small>قیمت نمونه</small>}
-    </p>
-    <button class="btn btn-dark" type="button" data-add data-id={product.id}>افزودن به سبد</button>
-  </div>
-  <a class="card-inquiry" href={wa}>استعلام عمده در واتساپ</a>
+  <a class="btn btn-dark" href={inquiryPath(product.name)}>استعلام قیمت</a>
 </article>

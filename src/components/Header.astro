@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { telegramHref, whatsappHref } from "../lib/format";
 import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -16,7 +17,7 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
 }
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label={`RUSOPEAT، ${site.brand.name}`}>
+    <a class="brand" href="/" aria-label={`RUSSOPEAT، ${site.brand.name}`}>
       <Logo tone="ink" />
     </a>
     <nav id="site-nav" class="nav" aria-label="اصلی">
@@ -31,18 +32,30 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
           </a>
         ))
       }
-      <a class="nav-call btn btn-dark" href={`tel:${site.contact.mobileTel}`}>
-        تماس {site.contact.mobileDisplay}
-      </a>
+      <div class="nav-people">
+        {
+          site.contact.people.map((person) => (
+            <div class="nav-person">
+              <strong>{person.name}</strong>
+              <a href={`tel:${person.mobileTel}`}>تلفن <bdi dir="ltr">{person.mobileDisplay}</bdi></a>
+              <a href={whatsappHref(person.whatsapp, "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.")}>واتساپ</a>
+              <a href={telegramHref(person.telegram)}>تلگرام</a>
+            </div>
+          ))
+        }
+      </div>
     </nav>
     <div class="header-tools">
-      <a class="icon-btn" href="/sabad" aria-label="سبد خرید">
-        سبد
-        <span class="count" data-cart-count data-empty="true">۰</span>
-      </a>
-      <a class="btn btn-dark header-call" href={`tel:${site.contact.mobileTel}`}>
-        {site.contact.mobileDisplay}
-      </a>
+      <div class="header-people">
+        {
+          site.contact.people.map((person) => (
+            <a href={`tel:${person.mobileTel}`}>
+              <span>{person.name}</span>
+              <bdi dir="ltr">{person.mobileDisplay}</bdi>
+            </a>
+          ))
+        }
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">منو</button>
     </div>
   </div>

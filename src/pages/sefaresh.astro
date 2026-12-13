@@ -1,32 +1,31 @@
 ---
 export const prerender = true;
 import Base from "../layouts/Base.astro";
+import People from "../components/People.astro";
 import { site } from "../data/site";
-import { telegramHref, whatsappHref } from "../lib/format";
 
 const crumbs = [
   { name: "خانه", path: "/" },
-  { name: "سفارش و تماس", path: "/sefaresh" },
+  { name: "ارتباط با ما", path: "/sefaresh" },
 ];
-const wa = whatsappHref(site.contact.whatsapp, "سلام، برای سفارش پیت ماس پیام می‌دهم.");
-const jsonLd = { "@type": "ContactPage", name: `تماس با ${site.brand.name}` };
+const jsonLd = { "@type": "ContactPage", name: `ارتباط با ${site.brand.name}` };
 ---
 
 <Base
-  title="سفارش و تماس | خرید پیت ماس"
-  description={`سفارش پیت ماس از ${site.brand.name} با فرم، تلفن، واتساپ یا تلگرام. شماره و نشانی فعلی نمونه‌اند.`}
+  title="ارتباط با ما | استعلام قیمت پیت ماس"
+  description={`استعلام قیمت پیت ماس روسیه از ${site.brand.name}. تلفن، واتساپ و تلگرام مهندس عبداللهی و مهندس غفاری. ${site.contact.address}.`}
   path="/sefaresh"
   keywords={["سفارش پیت ماس", "خرید پیت ماس", "تماس"]}
   crumbs={crumbs}
   jsonLd={jsonLd}
 >
   <header class="container page-hero">
-    <h1>سفارش و تماس</h1>
-    <p class="lede">پرداخت آنلاین از سبد و درگاه زرین‌پال انجام می‌شود. این فرم برای استعلام خرده و عمده است و خودش پول نمی‌گیرد.</p>
+    <h1>ارتباط با ما</h1>
+    <p class="lede">قیمت روی سایت نیست. این فرم برای استعلام خرده و عمده است و خودش پول نمی‌گیرد. همان درخواست را می‌توانید تلفنی، در واتساپ یا تلگرام هم بگویید.</p>
   </header>
   <section class="container section grid-2">
     <form id="inquiry-form" class="form-grid panel">
-      <h2>درخواست سفارش</h2>
+      <h2>درخواست استعلام</h2>
       <input type="hidden" name="kind" value="order" />
       <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
       <div class="form-grid two">
@@ -45,21 +44,21 @@ const jsonLd = { "@type": "ContactPage", name: `تماس با ${site.brand.name}
       <label><span>پیام</span><textarea name="message" required placeholder="شهر، نوع کشت و زمان لازم"></textarea></label>
       <p id="inquiry-alert" class="alert" role="alert" hidden></p>
       <button class="btn btn-dark" type="submit">ثبت درخواست</button>
-      <p class="fine form-note">اگر فرم خطا داد، همان متن را تلفنی یا در واتساپ بفرستید. شماره و نشانی فعلی نمونه‌اند.</p>
+      <p class="fine form-note">اگر فرم خطا داد، همان متن را برای یکی از دو شماره بفرستید.</p>
     </form>
     <aside class="panel contact-list">
-      <h2>راه‌های مستقیم</h2>
-      <div class="contact-actions">
-        <a class="btn btn-dark" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a>
-        <a class="btn btn-wa" href={wa}>واتساپ</a>
-        <a class="btn btn-tg" href={telegramHref(site.contact.telegram)}>تلگرام</a>
-      </div>
-      {site.contact.isPlaceholder && <p><span class="placeholder-tag">نمونه</span> شماره‌ها و نشانی هنوز جای‌نگهدارند.</p>}
-      <p>تلفن ثابت: <bdi dir="ltr">{site.contact.phoneDisplay}</bdi></p>
-      <p><a href={`mailto:${site.contact.email}`}><bdi dir="ltr">{site.contact.email}</bdi></a></p>
+      <h2>تلفن، واتساپ و تلگرام</h2>
+      <People />
       <p>{site.contact.address}</p>
       <p class="fine">{site.contact.hours}. {site.contact.mapNote}</p>
-      <p><a class="text-link" href="/pardakht">اگر سبد را چیده‌اید، بروید به پرداخت</a></p>
     </aside>
   </section>
+  <script>
+    const selected = new URLSearchParams(window.location.search).get("product");
+    const field = document.querySelector<HTMLSelectElement>('select[name="product"]');
+    if (selected && field) {
+      const match = [...field.options].find((option) => option.value === selected);
+      if (match) field.value = selected;
+    }
+  </script>
 </Base>

@@ -1,0 +1,28 @@
+---
+import { site } from "../data/site";
+import { telegramHref, whatsappHref } from "../lib/format";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const waText = "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.";
+---
+
+<ul class:list={["people", { "people-compact": compact }]}>
+  {
+    site.contact.people.map((person) => (
+      <li>
+        <strong>{person.name}</strong>
+        <span class="people-links">
+          <a href={`tel:${person.mobileTel}`}>
+            <bdi dir="ltr">{person.mobileDisplay}</bdi>
+          </a>
+          <a href={whatsappHref(person.whatsapp, waText)}>واتساپ</a>
+          <a href={telegramHref(person.telegram)}>تلگرام</a>
+        </span>
+      </li>
+    ))
+  }
+</ul>

@@ -21,19 +21,19 @@ export async function getStaticPaths() {
 }
 
 const relatedSlugs: Record<string, string[]> = {
-  "pit-mas-chist": ["pit-mas-sefid-riz-70", "pit-mas-sefid-motevaset-250"],
-  "khis-kardan-pit-mas": ["pit-mas-sefid-riz-70", "pit-mas-sefid-riz-250"],
-  "tarkib-khak-nesha": ["pit-mas-sefid-riz-70", "pit-mas-sefid-riz-250"],
-  "moghayese-pit-mas-va-cocopeat": ["pit-mas-sefid-riz-70", "pit-mas-sefid-motevaset-250"],
-  "pit-mas-blueberry-tootfarangi": ["pit-mas-sefid-riz-70", "pit-mas-sefid-dorosht-300"],
+  "pit-mas-chist": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
+  "khis-kardan-pit-mas": ["pit-mas-khonsa-shode-70", "pit-mas-siah-motevaset-250"],
+  "tarkib-khak-nesha": ["pit-mas-khonsa-shode-70", "pit-mas-siah-motevaset-250"],
+  "moghayese-pit-mas-va-cocopeat": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
+  "pit-mas-blueberry-tootfarangi": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
 };
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const picks = (relatedSlugs[post.id] ?? ["pit-mas-sefid-riz-70"])
+const picks = (relatedSlugs[post.id] ?? ["pit-mas-siah-motevaset-250"])
   .map((slug) => site.products.find((product) => product.slug === slug))
   .filter((product) => product !== undefined);
-const wa = whatsappHref(site.contact.whatsapp, "سلام، بعد از خواندن مجله کشت برای سفارش پیت ماس پیام می‌دهم.");
+const wa = whatsappHref(site.contact.people[0].whatsapp, "سلام، بعد از خواندن مجله کشت برای استعلام پیت ماس پیام می‌دهم.");
 const path = `/blog/${post.id}`;
 const cover = covers[post.id];
 const crumbs = [
@@ -48,10 +48,10 @@ const jsonLd = {
   datePublished: post.data.date.toISOString(),
   dateModified: post.data.date.toISOString(),
   inLanguage: "fa",
-  author: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
-  publisher: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
-  mainEntityOfPage: new URL(path, Astro.site ?? "https://rusopeat.example").href,
-  image: new URL(`/images/rusopeat/${cover}-1280.webp`, Astro.site ?? "https://rusopeat.example").href,
+  author: { "@id": `${Astro.site ?? "https://russopeat.com"}/#store` },
+  publisher: { "@id": `${Astro.site ?? "https://russopeat.com"}/#store` },
+  mainEntityOfPage: new URL(path, Astro.site ?? "https://russopeat.com").href,
+  image: new URL(`/images/rusopeat/${cover}-1280.webp`, Astro.site ?? "https://russopeat.com").href,
 };
 ---
 
