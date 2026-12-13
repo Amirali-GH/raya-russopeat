@@ -98,24 +98,40 @@ p { margin: 0 0 0.85rem; }
   margin-inline-end: auto;
   min-width: 0;
 }
-.logo { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
-.logo-emblem { height: 54px; width: auto; flex: none; display: block; }
+.logo { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.logo-emblem { height: 56px; width: auto; flex: none; display: block; }
+.logo-lock { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 0.08rem; }
+.logo-name {
+  font-family: Arial, "Vazirmatn", sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.logo-russo { color: #14532d; }
+.logo-peat { color: #6a3d14; }
 .logo-fa {
-  color: var(--moss);
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.25;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
   white-space: nowrap;
 }
 .logo-badge {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
   max-width: 100%;
+  margin-inline: auto;
   background: #f6f1e6;
   border-radius: 18px;
-  padding: 0.45rem 0.6rem 0.4rem;
+  padding: 0.55rem 0.7rem;
   line-height: 0;
+  box-sizing: border-box;
 }
-.logo-lockup { width: min(220px, 100%); height: auto; display: block; }
+.logo-lockup { width: 210px; max-width: 100%; height: auto; display: block; }
 .nav { display: none; }
 .nav a {
   text-decoration: none;
@@ -676,7 +692,7 @@ input.ltr, textarea.ltr { direction: ltr; text-align: right; }
 .site-footer a { color: #efe7da; }
 .foot-grid { display: grid; gap: 1.2rem; }
 .site-footer h2 { font-size: 1rem; margin: 0 0 0.55rem; }
-.foot-brand .logo-badge { margin-bottom: 0.85rem; }
+.foot-brand .logo-badge { margin: 0 auto 0.85rem; }
 .foot-brand p { max-width: 28rem; color: rgba(239, 231, 218, 0.86); }
 .site-footer a { text-underline-offset: 0.15em; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
@@ -727,9 +743,10 @@ input.ltr, textarea.ltr { direction: ltr; text-align: right; }
 }
 @media (max-width: 1119px) {
   a.header-call { display: none; }
-  .logo-emblem { height: 46px; }
-  .logo-fa { font-size: 0.8rem; }
-  .logo-lockup { width: min(200px, 100%); }
+  .logo-emblem { height: 42px; }
+  .logo-name { font-size: 0.86rem; }
+  .logo-fa { font-size: 0.62rem; }
+  .logo-lockup { width: 200px; }
 }
 
 @media (min-width: 1120px) {
