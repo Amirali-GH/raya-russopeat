@@ -1,6 +1,7 @@
 ---
 import { site } from "../data/site";
 import { telegramHref, whatsappHref } from "../lib/format";
+import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -37,9 +38,18 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
           site.contact.people.map((person) => (
             <div class="nav-person">
               <strong>{person.name}</strong>
-              <a href={`tel:${person.mobileTel}`}>تلفن <bdi dir="ltr">{person.mobileDisplay}</bdi></a>
-              <a href={whatsappHref(person.whatsapp, "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.")}>واتساپ</a>
-              <a href={telegramHref(person.telegram)}>تلگرام</a>
+              <a href={`tel:${person.mobileTel}`}>
+                <Icon name="phone" />
+                <span>تلفن <bdi dir="ltr">{person.mobileDisplay}</bdi></span>
+              </a>
+              <a href={whatsappHref(person.whatsapp, "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.")}>
+                <Icon name="whatsapp" />
+                <span>واتساپ</span>
+              </a>
+              <a href={telegramHref(person.telegram)}>
+                <Icon name="telegram" />
+                <span>تلگرام</span>
+              </a>
             </div>
           ))
         }
@@ -50,6 +60,7 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
         {
           site.contact.people.map((person) => (
             <a href={`tel:${person.mobileTel}`}>
+              <Icon name="phone" />
               <span>{person.name}</span>
               <bdi dir="ltr">{person.mobileDisplay}</bdi>
             </a>

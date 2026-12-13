@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import People from "./People.astro";
 
@@ -11,7 +12,10 @@ const year = new Date().getFullYear();
     <div class="foot-brand">
       <Logo tone="cream" />
       <p>{site.brand.shortDescription}</p>
-      <p>{site.contact.address}</p>
+      <p class="place-line">
+        <Icon name="pin" />
+        <span>{site.contact.address}</span>
+      </p>
     </div>
     <div>
       <h2>خرید</h2>
@@ -46,8 +50,17 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <nav class="dock" aria-label="تماس سریع">
-  <a href={`tel:${site.contact.people[0].mobileTel}`}>{site.contact.people[0].name}</a>
-  <a href={`tel:${site.contact.people[1].mobileTel}`}>{site.contact.people[1].name}</a>
-  <a href="/sefaresh">استعلام</a>
+  <a href={`tel:${site.contact.people[0].mobileTel}`} aria-label={`تماس با ${site.contact.people[0].name}`}>
+    <Icon name="phone" />
+    <span>عبداللهی</span>
+  </a>
+  <a href={`tel:${site.contact.people[1].mobileTel}`} aria-label={`تماس با ${site.contact.people[1].name}`}>
+    <Icon name="phone" />
+    <span>غفاری</span>
+  </a>
+  <a href="/sefaresh" aria-label="استعلام قیمت">
+    <Icon name="form" />
+    <span>استعلام</span>
+  </a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>

@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 import People from "../components/People.astro";
 import { site } from "../data/site";
 
@@ -23,14 +24,14 @@ const jsonLd = { "@type": "ContactPage", name: `ارتباط با ${site.brand.n
     <h1>ارتباط با ما</h1>
     <p class="lede">قیمت روی سایت نیست. این فرم برای استعلام خرده و عمده است و خودش پول نمی‌گیرد. همان درخواست را می‌توانید تلفنی، در واتساپ یا تلگرام هم بگویید.</p>
   </header>
-  <section class="container section grid-2">
+  <section class="container section contact-split">
     <form id="inquiry-form" class="form-grid panel">
       <h2>درخواست استعلام</h2>
       <input type="hidden" name="kind" value="order" />
       <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
       <div class="form-grid two">
         <label><span>نام</span><input name="name" required autocomplete="name" /></label>
-        <label><span>موبایل</span><input class="ltr" name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
+        <label><span>موبایل</span><input class="ltr" name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲xxxxxxx" /></label>
       </div>
       <div class="form-grid two">
         <label><span>کالا</span>
@@ -49,8 +50,16 @@ const jsonLd = { "@type": "ContactPage", name: `ارتباط با ${site.brand.n
     <aside class="panel contact-list">
       <h2>تلفن، واتساپ و تلگرام</h2>
       <People />
-      <p>{site.contact.address}</p>
-      <p class="fine">{site.contact.hours}. {site.contact.mapNote}</p>
+      <ul class="place-facts">
+        <li>
+          <Icon name="pin" />
+          <span>{site.contact.address}</span>
+        </li>
+        <li>
+          <Icon name="clock" />
+          <span>{site.contact.hours}. {site.contact.mapNote}</span>
+        </li>
+      </ul>
     </aside>
   </section>
   <script>
