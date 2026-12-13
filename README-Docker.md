@@ -1,4 +1,4 @@
-# اجرای روسوپیت با Docker Compose
+# اجرای RUSSOPEAT با Docker Compose
 
 ## اجرای اولیه
 

@@ -43,10 +43,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     createdAt: new Date().toISOString(),
   });
 
-  const text = `سلام، درخواست ${kind === "wholesale" ? "عمده" : "سفارش"} پیت ماس:\nنام: ${name}\nموبایل: ${phone}\nکالا: ${product || "نامشخص"}\nمقدار: ${quantity || "نامشخص"}\n${message}`;
+  const text = `سلام، درخواست ${kind === "wholesale" ? "عمده" : "استعلام قیمت"} پیت ماس:\nنام: ${name}\nموبایل: ${phone}\nکالا: ${product || "نامشخص"}\nمقدار: ${quantity || "نامشخص"}\n${message}`;
   return json({
     ok: true,
-    message: `درخواست روی این سرور ذخیره شد. ایمیل خودکار هنوز وصل نیست؛ برای پیگیری همین متن را در واتساپ ${site.brand.name} بفرستید یا تماس بگیرید.`,
-    whatsapp: whatsappHref(site.contact.whatsapp, text),
+    message: "درخواست ذخیره شد. برای پیگیری، همان متن را برای مهندس عبداللهی یا مهندس غفاری در واتساپ بفرستید.",
+    whatsapps: site.contact.people.map((person) => ({
+      name: person.name,
+      href: whatsappHref(person.whatsapp, text),
+    })),
   });
 };

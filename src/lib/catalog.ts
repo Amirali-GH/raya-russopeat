@@ -4,12 +4,11 @@ import { site } from "../data/site";
 export function clientCatalog() {
   return {
     storageKey: site.commerce.storageKey,
-    pricesAreSample: site.pricesAreSample,
+    pricesAreSample: false,
     products: site.products.map((product) => ({
       id: product.id,
       slug: product.slug,
       name: product.name,
-      priceToman: product.priceToman,
       volumeLiters: product.volumeLiters,
       grade: product.grade,
       color: product.color,

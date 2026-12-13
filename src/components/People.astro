@@ -1,0 +1,38 @@
+---
+import { site } from "../data/site";
+import { telegramHref, whatsappHref } from "../lib/format";
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** Compact icon links for footer and product pages. Cards are the default. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const waText = "سلام، برای استعلام قیمت پیت ماس روسیه پیام می‌دهم.";
+---
+
+<ul class:list={["people", { "people-compact": compact }]}>
+  {
+    site.contact.people.map((person) => (
+      <li class="person-card">
+        <strong class="person-name">{person.name}</strong>
+        <div class="person-actions">
+          <a class="channel channel-phone" href={`tel:${person.mobileTel}`}>
+            <Icon name="phone" />
+            <span>تلفن</span>
+            <bdi dir="ltr">{person.mobileDisplay}</bdi>
+          </a>
+          <a class="channel channel-wa" href={whatsappHref(person.whatsapp, waText)}>
+            <Icon name="whatsapp" />
+            <span>واتساپ</span>
+          </a>
+          <a class="channel channel-tg" href={telegramHref(person.telegram)}>
+            <Icon name="telegram" />
+            <span>تلگرام</span>
+          </a>
+        </div>
+      </li>
+    ))
+  }
+</ul>

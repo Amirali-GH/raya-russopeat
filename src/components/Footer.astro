@@ -1,25 +1,27 @@
 ---
 import { site } from "../data/site";
-import { telegramHref, whatsappHref } from "../lib/format";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import People from "./People.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container foot-grid">
-    <div>
-      <h2>{site.brand.name}</h2>
+    <div class="foot-brand">
+      <Logo variant="lockup" />
       <p>{site.brand.shortDescription}</p>
-      <p>
-        <a href={`tel:${site.contact.mobileTel}`}>{site.contact.mobileDisplay}</a>
-        {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}
+      <p class="place-line">
+        <Icon name="pin" />
+        <span>{site.contact.address}</span>
       </p>
     </div>
     <div>
       <h2>خرید</h2>
       <ul>
         <li><a href="/kharid-pit-mas">خرید پیت ماس</a></li>
-        <li><a href="/gheymat-pit-mas">قیمت پیت ماس</a></li>
+        <li><a href="/gheymat-pit-mas">استعلام قیمت</a></li>
         <li><a href="/pit-mas-omde">پیت ماس عمده</a></li>
         <li><a href="/moghayese-pit-mas">مقایسه انواع پیت ماس</a></li>
       </ul>
@@ -34,24 +36,31 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h2>تماس</h2>
+      <h2>ارتباط با ما</h2>
+      <People compact />
       <ul>
-        <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
-        <li><a href={whatsappHref(site.contact.whatsapp)}>واتساپ</a></li>
-        <li><a href={telegramHref(site.contact.telegram)}>تلگرام</a></li>
-        <li><a href="/sefaresh">فرم سفارش</a></li>
+        <li><a href="/sefaresh">فرم استعلام</a></li>
         <li><a href="/soalat-motadavel">پرسش‌های پرتکرار</a></li>
       </ul>
     </div>
   </div>
   <div class="container legal">
-    <p>© {year} {site.brand.name}. {site.contact.address}</p>
-    <p>عکس‌های سایت برای روسوپیت ساخته شده‌اند. تلفن، نشانی و قیمت هنوز نمونه‌اند.</p>
+    <p>© {year} RUSSOPEAT. {site.contact.address}</p>
+    <p>عکس‌های سایت برای RUSSOPEAT ساخته شده‌اند. قیمت هر محموله با استعلام اعلام می‌شود.</p>
   </div>
 </footer>
-<nav class="dock" aria-label="دسترسی سریع">
-  <a href={`tel:${site.contact.mobileTel}`}>تماس</a>
-  <a href={whatsappHref(site.contact.whatsapp, "سلام، برای خرید پیت ماس پیام می‌دهم.")}>واتساپ</a>
-  <a href="/sabad">سبد <span class="count" data-cart-count data-empty="true">۰</span></a>
+<nav class="dock" aria-label="تماس سریع">
+  <a href={`tel:${site.contact.people[0].mobileTel}`} aria-label={`تماس با ${site.contact.people[0].name}`}>
+    <Icon name="phone" />
+    <span>عبداللهی</span>
+  </a>
+  <a href={`tel:${site.contact.people[1].mobileTel}`} aria-label={`تماس با ${site.contact.people[1].name}`}>
+    <Icon name="phone" />
+    <span>غفاری</span>
+  </a>
+  <a href="/sefaresh" aria-label="استعلام قیمت">
+    <Icon name="form" />
+    <span>استعلام</span>
+  </a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>

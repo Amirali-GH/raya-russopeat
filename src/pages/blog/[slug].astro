@@ -4,6 +4,8 @@ import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Photo from "../../components/Photo.astro";
 import type { PhotoId } from "../../data/photo-alts";
+import { site } from "../../data/site";
+import { productPath, whatsappHref } from "../../lib/format";
 
 const covers: Record<string, PhotoId> = {
   "pit-mas-chist": "blog-peatland-sustainability-01",
@@ -18,8 +20,20 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
+const relatedSlugs: Record<string, string[]> = {
+  "pit-mas-chist": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
+  "khis-kardan-pit-mas": ["pit-mas-khonsa-shode-70", "pit-mas-siah-motevaset-250"],
+  "tarkib-khak-nesha": ["pit-mas-khonsa-shode-70", "pit-mas-siah-motevaset-250"],
+  "moghayese-pit-mas-va-cocopeat": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
+  "pit-mas-blueberry-tootfarangi": ["pit-mas-siah-motevaset-250", "pit-mas-khonsa-shode-70"],
+};
+
 const { post } = Astro.props;
 const { Content } = await render(post);
+const picks = (relatedSlugs[post.id] ?? ["pit-mas-siah-motevaset-250"])
+  .map((slug) => site.products.find((product) => product.slug === slug))
+  .filter((product) => product !== undefined);
+const wa = whatsappHref(site.contact.people[0].whatsapp, "سلام، بعد از خواندن مجله کشت برای استعلام پیت ماس پیام می‌دهم.");
 const path = `/blog/${post.id}`;
 const cover = covers[post.id];
 const crumbs = [
@@ -34,10 +48,10 @@ const jsonLd = {
   datePublished: post.data.date.toISOString(),
   dateModified: post.data.date.toISOString(),
   inLanguage: "fa",
-  author: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
-  publisher: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
-  mainEntityOfPage: new URL(path, Astro.site ?? "https://rusopeat.example").href,
-  image: new URL(`/images/rusopeat/${cover}-1280.webp`, Astro.site ?? "https://rusopeat.example").href,
+  author: { "@id": `${Astro.site ?? "https://russopeat.com"}/#store` },
+  publisher: { "@id": `${Astro.site ?? "https://russopeat.com"}/#store` },
+  mainEntityOfPage: new URL(path, Astro.site ?? "https://russopeat.com").href,
+  image: new URL(`/images/rusopeat/${cover}-1280.webp`, Astro.site ?? "https://russopeat.com").href,
 };
 ---
 
@@ -53,16 +67,33 @@ const jsonLd = {
   published={post.data.date.toISOString()}
   modified={post.data.date.toISOString()}
 >
-  <article class="container section prose">
-    <header class="page-hero">
-      <Photo id={cover} class="wide-photo" sizes="(min-width: 760px) 720px, 100vw" />
-      <p class="kicker">مجله کشت · روسوپیت</p>
+  <article class="container section article-page">
+    <header class="page-hero article-hero">
+      <Photo id={cover} class="wide-photo" sizes="(min-width: 980px) 1040px, 100vw" />
+      <p class="kicker">مجله کشت · پیت ماس روسیه</p>
       <h1>{post.data.title}</h1>
       <p class="muted">
         <time datetime={post.data.date.toISOString()}>{new Intl.DateTimeFormat("fa-IR", { dateStyle: "long" }).format(post.data.date)}</time>
         · حدود {new Intl.NumberFormat("fa-IR").format(post.data.minutes)} دقیقه مطالعه
       </p>
     </header>
-    <Content />
+    <div class="article-grid">
+      <div class="prose reading">
+        <Content />
+      </div>
+      <aside class="article-aside">
+        <h2>سفارش مرتبط</h2>
+        <p class="fine">عددهای مقاله آموزشی‌اند. pH کالاهای فروشگاه بازه نوعی است، نه برگه آزمایش محموله.</p>
+        <ol>
+          {picks.map((product) => (
+            <li><a href={productPath(product.slug)}>{product.name}</a></li>
+          ))}
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="/kharid-pit-mas">همه بسته‌ها</a>
+          <a class="btn btn-ghost" href={wa}>واتساپ</a>
+        </div>
+      </aside>
+    </div>
   </article>
 </Base>

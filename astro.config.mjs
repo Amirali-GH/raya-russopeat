@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
 
-const site = process.env.SITE_URL || "https://rusopeat.example";
+const site = process.env.SITE_URL || "https://russopeat.com";
 
 export default defineConfig({
   site,

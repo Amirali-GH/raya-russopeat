@@ -1,0 +1,26 @@
+---
+interface Props {
+  /** Emblem for the header. Full lockup sits on a light badge in the footer. */
+  variant?: "emblem" | "lockup";
+}
+
+const { variant = "emblem" } = Astro.props;
+---
+
+{
+  variant === "lockup" ? (
+    <span class="logo-badge">
+      <img class="logo-lockup" src="/brand/lockup.png" alt="RUSSOPEAT" width="640" height="500" />
+    </span>
+  ) : (
+    <span class="logo">
+      <img class="logo-emblem" src="/brand/emblem.png" alt="" width="220" height="270" />
+      <span class="logo-lock">
+        <span class="logo-name" lang="en">
+          <span class="logo-russo">RUSSO</span><span class="logo-peat">PEAT</span>
+        </span>
+        <span class="logo-fa">پیت ماس روسیه</span>
+      </span>
+    </span>
+  )
+}
