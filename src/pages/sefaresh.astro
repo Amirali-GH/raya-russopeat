@@ -1,0 +1,56 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { telegramHref, whatsappHref } from "../lib/format";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "سفارش و تماس", path: "/sefaresh" },
+];
+const wa = whatsappHref(site.contact.whatsapp, "سلام، برای سفارش پیت ماس پیام می‌دهم.");
+const jsonLd = { "@type": "ContactPage", name: `تماس با ${site.brand.name}` };
+---
+
+<Base
+  title="سفارش و تماس | خرید پیت ماس"
+  description={`سفارش پیت ماس از ${site.brand.name} با فرم، تلفن، واتساپ یا تلگرام. شماره و نشانی فعلی نمونه‌اند.`}
+  path="/sefaresh"
+  keywords={["سفارش پیت ماس", "خرید پیت ماس", "تماس"]}
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+>
+  <header class="container page-hero">
+    <h1>سفارش و تماس</h1>
+    <p class="lede">پرداخت آنلاین از سبد و درگاه زرین‌پال انجام می‌شود. این فرم برای استعلام و سفارش تلفنی است و خودش پول نمی‌گیرد.</p>
+  </header>
+  <section class="container section grid-2">
+    <form id="inquiry-form" class="form-grid panel">
+      <input type="hidden" name="kind" value="order" />
+      <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+      <label><span>نام</span><input name="name" required autocomplete="name" /></label>
+      <label><span>موبایل</span><input name="phone" required inputmode="tel" autocomplete="tel" /></label>
+      <label><span>کالا</span>
+        <select name="product">
+          {site.products.map((product) => <option value={product.name}>{product.name}</option>)}
+          <option value="عمده / نامشخص">عمده یا هنوز نامشخص</option>
+        </select>
+      </label>
+      <label><span>تعداد</span><input name="quantity" inputmode="numeric" /></label>
+      <label><span>پیام</span><textarea name="message" required placeholder="شهر، نوع کشت و زمان لازم"></textarea></label>
+      <p id="inquiry-alert" class="alert" hidden></p>
+      <button class="btn btn-dark" type="submit">ثبت درخواست</button>
+    </form>
+    <aside class="panel contact-list">
+      <h2>راه‌های مستقیم</h2>
+      <p><a class="btn btn-dark" href={`tel:${site.contact.mobileTel}`}>تماس {site.contact.mobileDisplay}</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
+      <p>تلفن ثابت: {site.contact.phoneDisplay}</p>
+      <p><a href={wa}>واتساپ</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
+      <p><a href={telegramHref(site.contact.telegram)}>تلگرام</a> {site.contact.isPlaceholder && <span class="placeholder-tag">نمونه</span>}</p>
+      <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+      <p>{site.contact.address}</p>
+      <p class="fine">{site.contact.hours}. {site.contact.mapNote}</p>
+      <p><a href="/pardakht">اگر سبد را چیده‌اید، بروید به پرداخت</a></p>
+    </aside>
+  </section>
+</Base>

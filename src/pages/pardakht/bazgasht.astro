@@ -1,0 +1,47 @@
+---
+export const prerender = false;
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+import { faNum, formatToman } from "../../lib/format";
+import { getOrder } from "../../lib/orders";
+
+const id = Astro.url.searchParams.get("order") || "";
+const order = id && id !== "missing" ? await getOrder(id) : undefined;
+const paid = order?.status === "paid" && Boolean(order.refId);
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "نتیجه پرداخت", path: "/pardakht/bazgasht" },
+];
+
+const title = paid ? "پرداخت تأیید شد" : "پرداخت تأیید نشده";
+---
+
+<Base title={title} description="نتیجه بازگشت از درگاه زرین‌پال. وضعیت فقط بعد از تأیید سرور نشان داده می‌شود." path="/pardakht/bazgasht" robots="noindex,nofollow" crumbs={crumbs}>
+  <header class="container page-hero">
+    <h1>{title}</h1>
+    {!order && <p class="lede">سفارشی برای این پیوند پیدا نشد. اگر پرداخت کرده‌اید، همان لحظه با تلفن شماره پیگیری زرین‌پال را بگویید. از طرف ما پرداخت‌شده حساب نمی‌شوید تا سفارش در سرور تأیید شده باشد.</p>}
+    {order && !paid && (
+      <p class="lede">
+        این سفارش پرداخت‌شده نیست.
+        {order.status === "cancelled" && " پرداخت در درگاه تکمیل نشد یا لغو شد."}
+        {order.status === "failed" && ` تأیید زرین‌پال ناموفق بود. ${order.failureMessage || ""}`}
+        {order.status === "redirected" && " هنوز تأیید نهایی از زرین‌پال نرسیده است."}
+      </p>
+    )}
+    {order && paid && <p class="lede">زرین‌پال این پرداخت را تأیید کرد. کد پیگیری: {faNum(Number(order.refId))}.</p>}
+  </header>
+  {order && (
+    <section class="container section panel">
+      <p>شماره سفارش: {order.id}</p>
+      <ul class="plain-list">
+        {order.lines.map((line) => (
+          <li><span>{line.name} × {faNum(line.qty)}</span><span>{formatToman(line.unitToman * line.qty)}</span></li>
+        ))}
+      </ul>
+      <p class="cart-total"><span>مبلغ کالا</span><strong>{formatToman(order.amountToman)}</strong></p>
+      <p>گیرنده: {order.customer.name} · {order.customer.phone} · {order.customer.city}</p>
+      {site.pricesAreSample && <p class="fine">این مبلغ بر اساس قیمت نمونه محاسبه شده، نه تعرفه قطعی فروشگاه.</p>}
+    </section>
+  )}
+  <p class="container"><a href={`tel:${site.contact.mobileTel}`}>تماس با {site.brand.name}</a> · <a href="/kharid-pit-mas">بازگشت به خرید</a></p>
+</Base>

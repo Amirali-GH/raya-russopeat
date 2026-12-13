@@ -1,0 +1,57 @@
+---
+export const prerender = true;
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import type { PhotoId } from "../../data/photo-alts";
+
+const covers: Record<string, PhotoId> = {
+  "pit-mas-chist": "blog-peatland-sustainability-01",
+  "khis-kardan-pit-mas": "blog-roots-water-01",
+  "tarkib-khak-nesha": "usage-mixing-perlite-01",
+  "moghayese-pit-mas-va-cocopeat": "usage-seedling-trays-01",
+  "pit-mas-blueberry-tootfarangi": "usage-potting-berries-01",
+};
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "مجله کشت", path: "/blog" },
+];
+const jsonLd = {
+  "@type": "ItemList",
+  itemListElement: posts.map((post, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: post.data.title,
+    url: new URL(`/blog/${post.id}`, Astro.site ?? "https://rusopeat.example").href,
+  })),
+};
+---
+
+<Base
+  title="مجله کشت و خاک | پیت ماس چیست"
+  description="مقاله‌های روسوپیت درباره پیت ماس، مقایسه با کوکوپیت، ترکیب خاک نشا، خیس کردن پیت خشک، و کاربرد در بلوبری و توت‌فرنگی."
+  path="/blog"
+  keywords={["پیت ماس چیست", "ترکیب خاک نشا", "مقایسه پیت ماس و کوکوپیت"]}
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+>
+  <header class="container page-hero">
+    <h1>مجله کشت و خاک</h1>
+    <p class="lede">متن آموزشی با عددهایی که منبع دارند. جایی که آمارها با هم نمی‌خوانند، هر دو را نوشته‌ایم و یکی را پاک نکرده‌ایم.</p>
+  </header>
+  <section class="container section grid-2">
+    {posts.map((post) => (
+      <article class="post-card">
+        <Photo id={covers[post.id]} sizes="(min-width: 720px) 46vw, 100vw" />
+        <time datetime={post.data.date.toISOString()}>
+          {new Intl.DateTimeFormat("fa-IR", { dateStyle: "long" }).format(post.data.date)}
+          · حدود {new Intl.NumberFormat("fa-IR").format(post.data.minutes)} دقیقه
+        </time>
+        <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+      </article>
+    ))}
+  </section>
+</Base>

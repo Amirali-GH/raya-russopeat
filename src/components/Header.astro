@@ -1,0 +1,48 @@
+---
+import { site } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<a class="skip" href="#main">رفتن به محتوا</a>
+{
+  site.preview.enabled && (
+    <div class="preview-bar" role="status">
+      {site.preview.message}
+    </div>
+  )
+}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={site.brand.name}>
+      <span class="wordmark">
+        <strong>{site.brand.name}</strong>
+        <small>{site.brand.nameEn}</small>
+      </span>
+    </a>
+    <nav id="site-nav" class="nav" aria-label="اصلی">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={{ "nav-hot": item.hot }}
+            aria-current={current(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn" href="/sabad" aria-label="سبد خرید">
+        سبد
+        <span class="count" data-cart-count data-empty="true">۰</span>
+      </a>
+      <a class="btn btn-dark header-call" href={`tel:${site.contact.mobileTel}`}>
+        {site.contact.mobileDisplay}
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">منو</button>
+    </div>
+  </div>
+</header>

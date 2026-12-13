@@ -1,0 +1,73 @@
+---
+export const prerender = true;
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { site } from "../../data/site";
+import { abs } from "../../lib/schema";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "خرید پیت ماس", path: "/kharid-pit-mas" },
+];
+const jsonLd = {
+  "@type": "ItemList",
+  name: "خرید پیت ماس",
+  itemListElement: site.products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: product.name,
+    url: abs(Astro.site, `/kharid-pit-mas/${product.slug}`),
+  })),
+};
+---
+
+<Base
+  title="خرید پیت ماس | گرید ریز، متوسط و درشت"
+  description="خرید پیت ماس سفید و سیاه، خام و خنثی‌شده، در بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری. قیمت‌ها نمونه است. ارسال به سراسر ایران و سفارش تلفنی."
+  path="/kharid-pit-mas"
+  keywords={["خرید پیت ماس", "پیت ماس سفید", "پیت ماس سیاه", "پیت ماس ۷۰ لیتری", "پیت ماس ۳۰۰ لیتری"]}
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+>
+  <header class="container page-hero">
+    <h1>خرید پیت ماس</h1>
+    <p class="lede">
+      شش بسته برای نشا، گلدان، جزء گروبگ و آزمون گرید. حجم فروش لیتر است، چون وزن با رطوبت عوض می‌شود.
+      در آگهی برندهای دیگر، کیسه حدود ۳۰۰ لیتری را گاهی ۴۸ تا ۵۵ کیلو هم نوشته‌اند؛ آن وزن‌ها مال روسوپیت نیست.
+      {site.pricesAreSample && " قیمت روی کارت نمونه نمایشی است."}
+      {site.shipping.coverage}. {site.shipping.detail}
+    </p>
+    <Photo id="product-bags-lineup-studio-01" class="wide-photo" sizes="(min-width: 980px) 1100px, 100vw" />
+    <div class="filters" role="toolbar" aria-label="فیلتر گرید">
+      <button type="button" data-filter="all" aria-pressed="true">همه</button>
+      <button type="button" data-filter="سفید" aria-pressed="false">سفید</button>
+      <button type="button" data-filter="سیاه" aria-pressed="false">سیاه</button>
+      <button type="button" data-filter="خنثی‌شده" aria-pressed="false">خنثی‌شده</button>
+      <button type="button" data-filter="ریز" aria-pressed="false">ریز</button>
+      <button type="button" data-filter="متوسط" aria-pressed="false">متوسط</button>
+      <button type="button" data-filter="درشت" aria-pressed="false">درشت</button>
+    </div>
+  </header>
+  <div class="container grid-3" style="padding-bottom:2.5rem">
+    {site.products.map((product) => <ProductCard product={product} />)}
+  </div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-product-card]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.filter || "all";
+        buttons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+        cards.forEach((card) => {
+          const ok =
+            key === "all" ||
+            card.dataset.color === key ||
+            card.dataset.grade === key ||
+            card.dataset.treatment === key;
+          card.toggleAttribute("hidden", !ok);
+        });
+      });
+    });
+  </script>
+</Base>

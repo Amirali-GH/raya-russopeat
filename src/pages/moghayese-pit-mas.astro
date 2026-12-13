@@ -1,0 +1,221 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import Meter from "../components/Meter.astro";
+import Photo from "../components/Photo.astro";
+import { compareFaqs, compareItems, origins, type CompareItem } from "../data/compare";
+import { faqNode } from "../lib/schema";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "مقایسه پیت ماس", path: "/moghayese-pit-mas" },
+];
+
+const groups: { id: string; anchor: string; title: string; lead: string; items: CompareItem[] }[] = [
+  {
+    id: "color",
+    anchor: "sefid-siah",
+    title: "پیت ماس سفید و سیاه",
+    lead: "سفید، پیت اسفاگنوم کم‌تجزیه و الیافی است. سیاه از لایه پایین‌تر و تجزیه‌شده‌تر می‌آید. هر دو می‌توانند اسیدی باشند؛ فرق اصلی در ساختار و هواست، نه در «کود بودن».",
+    items: compareItems.filter((item) => item.group === "color"),
+  },
+  {
+    id: "grade",
+    anchor: "gerid",
+    title: "گرید ریز، متوسط و درشت",
+    lead: "گرید اندازه ذره است، نه کشور و نه pH. برای بذر ریز، بافت ریز تماس رطوبت را یکنواخت می‌کند. برای هوا، بافت درشت.",
+    items: compareItems.filter((item) => item.group === "grade"),
+  },
+  {
+    id: "treat",
+    anchor: "kham",
+    title: "خام، خنثی‌شده و کوددار",
+    lead: "این سه را با هم قاطی نکنید. خنثی‌شده فقط pH را جابه‌جا می‌کند. کوددار، غذای پایه هم دارد. در روسوپیت، بسته خنثی‌شده کوددار اعلام نشده و برگه NPK ندارد.",
+    items: compareItems.filter((item) => item.group === "treat"),
+  },
+  {
+    id: "alt",
+    anchor: "kokopit",
+    title: "پیت ماس یا کوکوپیت، و بقیه جایگزین‌ها",
+    lead: "کوکوپیت رقیب بستر اصلی است. پرلیت و ورمیکولیت مکمل‌اند. کمپوست غذا می‌دهد ولی بستر یکدست نشا نیست. سطح قیمت فقط پایین، متوسط یا بالاست؛ نرخ روز این‌جا نیست.",
+    items: compareItems.filter((item) => item.group === "alt"),
+  },
+];
+
+function priceClass(level: string) {
+  if (level === "پایین") return "is-low";
+  if (level === "بالا") return "is-high";
+  if (level === "متغیر") return "is-var";
+  if (level.startsWith("متوسط تا")) return "is-midhigh";
+  return "is-mid";
+}
+
+const jsonLd = [
+  faqNode(compareFaqs),
+  {
+    "@type": "WebPage",
+    name: "مقایسه پیت ماس",
+    about: ["پیت ماس سفید و سیاه", "پیت ماس یا کوکوپیت"],
+  },
+];
+---
+
+<Base
+  title="مقایسه پیت ماس | پیت ماس سفید و سیاه، پیت یا کوکوپیت"
+  description="مقایسه پیت ماس سفید و سیاه، گرید ریز تا درشت، پیت خام و کوددار، و پیت ماس یا کوکوپیت در برابر پرلیت، ورمیکولیت و کمپوست. سطح قیمت فقط پایین، متوسط یا بالا."
+  path="/moghayese-pit-mas"
+  keywords={["مقایسه پیت ماس", "پیت ماس سفید و سیاه", "پیت ماس یا کوکوپیت", "پیت ماس خام", "پیت ماس بالتیک", "گرید پیت ماس"]}
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+>
+  <header class="container page-hero">
+    <p class="kicker">راهنمای خرید · روسوپیت</p>
+    <h1>مقایسه پیت ماس</h1>
+    <p class="lede">
+      پیت ماس سفید و سیاه، سه گرید، سه فرآوری، و این‌که پیت ماس یا کوکوپیت را کِی بردارید.
+      امتیازها از ۵، قضاوت کیفی همین راهنما هستند نه نتیجه آزمایش یک کیسه.
+      قیمت را به تومان ننوشته‌ایم؛ فقط سطح نسبی آمده است.
+    </p>
+    <nav class="jump" aria-label="بخش‌های مقایسه">
+      <a href="#sefid-siah">سفید و سیاه</a>
+      <a href="#gerid">گرید</a>
+      <a href="#kham">خام و کوددار</a>
+      <a href="#kokopit">پیت یا کوکوپیت</a>
+      <a href="#jadval">جدول</a>
+      <a href="#mabda">مبدأ</a>
+      <a href="#porsesh">پرسش‌ها</a>
+    </nav>
+  </header>
+
+  {
+    groups.map((group) => (
+      <section class="container section" id={group.anchor}>
+        <div class="section-head">
+          <h2>{group.title}</h2>
+        </div>
+        <p class="lede">{group.lead}</p>
+        {group.id === "grade" && <Photo id="texture-grades-fine-medium-coarse-01" class="wide-photo" sizes="(min-width: 980px) 1100px, 100vw" />}
+        <div class:list={["cmp-cards", group.items.length === 4 ? "four" : "", group.items.length === 2 ? "pair" : ""]}>
+          {group.items.map((item) => (
+            <article class="cmp-card">
+              {item.id === "white" ? (
+                <Photo id="texture-white-peat-01" class="cmp-photo" sizes="(min-width: 980px) 360px, 100vw" />
+              ) : item.id === "black" ? (
+                <Photo id="texture-black-peat-01" class="cmp-photo" sizes="(min-width: 980px) 360px, 100vw" />
+              ) : (
+                <div class="swatch cmp-swatch" data-tone={item.swatch} aria-hidden="true" />
+              )}
+              <p class="kicker">{item.kicker}</p>
+              <h3>{item.name}</h3>
+              <p class="meta">{item.structure}</p>
+              <div class="meter-row">
+                <Meter value={item.water} label="آب" />
+                <Meter value={item.air} label="هوا" />
+              </div>
+              <p><span class="ph-badge">pH</span> {item.ph}</p>
+              <p><span class:list={["price-badge", priceClass(item.price)]}>{item.price}</span> <span class="fine">سطح قیمت نسبی</span></p>
+              <p><strong>کاربرد. </strong>{item.use}</p>
+              <p><strong>مناسب برای. </strong>{item.crops}</p>
+              <div class="procon">
+                <ul class="pros">
+                  {item.pros.map((line) => <li>{line}</li>)}
+                </ul>
+                <ul class="cons">
+                  {item.cons.map((line) => <li>{line}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="container section" id="jadval">
+    <div class="section-head">
+      <h2>جدول مقایسه پیت ماس</h2>
+    </div>
+    <p class="fine">در موبایل جدول را به چپ بکشید. ستون اول ثابت می‌ماند. شرح مزیت و عیب در کارت‌های بالاست.</p>
+    <div class="table-scroll">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>ماده</th>
+            <th>ساختار</th>
+            <th>آب</th>
+            <th>هوا</th>
+            <th>pH</th>
+            <th>کاربرد</th>
+            <th>مناسب برای</th>
+            <th>سطح قیمت</th>
+          </tr>
+        </thead>
+        <tbody>
+          {compareItems.map((item) => (
+            <tr>
+              <th scope="row">{item.name}</th>
+              <td>{item.structure}</td>
+              <td><Meter value={item.water} label="آب" /></td>
+              <td><Meter value={item.air} label="هوا" /></td>
+              <td>{item.ph}</td>
+              <td>{item.use}</td>
+              <td>{item.crops}</td>
+              <td><span class:list={["price-badge", priceClass(item.price)]}>{item.price}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container section" id="mabda">
+    <div class="section-head">
+      <h2>پیت بر اساس مبدأ</h2>
+    </div>
+    <p class="lede">
+      این بخش کشور را با کشور مقایسه می‌کند، نه یک بچ را با برگه آزمایش.
+      کانادا، بالتیک، روسیه و آلمان همه پیت دارند؛ فرق عملی در نوع مرداب، دانه‌بندی کارخانه، و این است که بسته خام است یا بستر آماده.
+    </p>
+    <div class="cmp-cards four">
+      {origins.map((origin) => (
+        <article class="cmp-card origin-card">
+          <p class="kicker">{origin.place}</p>
+          <h3>{origin.name}</h3>
+          <p>{origin.structure}</p>
+          <p><strong>آب. </strong>{origin.water}</p>
+          <p><strong>هوا. </strong>{origin.air}</p>
+          <p><span class="ph-badge">pH</span> {origin.ph}</p>
+          <p><strong>کاربرد. </strong>{origin.use}</p>
+          <p><strong>کشت. </strong>{origin.crops}</p>
+          <p><span class:list={["price-badge", priceClass(origin.price)]}>{origin.price}</span></p>
+          <p class="fine">{origin.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section prose">
+    <h2>جمع تصمیم</h2>
+    <ul>
+      <li>سینی نشا: پیت سفید ریز، به‌علاوه پرلیت. دستور رایج ایرانی ۵۰ / ۳۰ / ۲۰ با ورمیکولیت، یا ۷۰ / ۲۰ / ۱۰ با ورمی‌کمپوست است.</li>
+      <li>بلوبری: پیت خام اسیدی، نه خنثی‌شده و نه کوددار.</li>
+      <li>توت‌فرنگی: پیت جزء ۲۰ تا ۵۰ درصد مخلوط است، نه جایگزین کامل کوکو.</li>
+      <li>هیدروپونیک طولانی خیار و گوجه: کوکوپیت و پرلیت را بستر اصلی حساب کنید.</li>
+      <li>قارچ دکمه‌ای: پیت سیاه یا سفید خام کافی نیست؛ pH خاک پوششی باید حدود ۷ تا ۷٫۵ شود.</li>
+    </ul>
+    <p>
+      شرح عددی پیت در برابر کوکو در <a href="/blog/moghayese-pit-mas-va-cocopeat">مقاله مقایسه</a> است.
+      گریدهای قابل سفارش را در <a href="/kharid-pit-mas">خرید پیت ماس</a> ببینید. نرخ روز را در <a href="/gheymat-pit-mas">قیمت پیت ماس</a> با آگهی دیگران قاطی نکرده‌ایم.
+    </p>
+  </section>
+
+  <section class="container section" id="porsesh">
+    <h2>پرسش‌های مقایسه</h2>
+    {compareFaqs.map((item) => (
+      <details class="faq">
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </section>
+</Base>

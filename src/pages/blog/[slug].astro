@@ -1,0 +1,68 @@
+---
+export const prerender = true;
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import type { PhotoId } from "../../data/photo-alts";
+
+const covers: Record<string, PhotoId> = {
+  "pit-mas-chist": "blog-peatland-sustainability-01",
+  "khis-kardan-pit-mas": "blog-roots-water-01",
+  "tarkib-khak-nesha": "usage-mixing-perlite-01",
+  "moghayese-pit-mas-va-cocopeat": "usage-seedling-trays-01",
+  "pit-mas-blueberry-tootfarangi": "usage-potting-berries-01",
+};
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}`;
+const cover = covers[post.id];
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "مجله کشت", path: "/blog" },
+  { name: post.data.title, path },
+];
+const jsonLd = {
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  inLanguage: "fa",
+  author: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
+  publisher: { "@id": `${Astro.site ?? "https://rusopeat.example"}/#store` },
+  mainEntityOfPage: new URL(path, Astro.site ?? "https://rusopeat.example").href,
+  image: new URL(`/images/rusopeat/${cover}-1280.webp`, Astro.site ?? "https://rusopeat.example").href,
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  path={path}
+  keywords={post.data.keywords}
+  ogType="article"
+  crumbs={crumbs}
+  jsonLd={jsonLd}
+  image={`/images/rusopeat/${cover}-1280.webp`}
+  published={post.data.date.toISOString()}
+  modified={post.data.date.toISOString()}
+>
+  <article class="container section prose">
+    <header class="page-hero">
+      <Photo id={cover} class="wide-photo" sizes="(min-width: 760px) 720px, 100vw" />
+      <p class="kicker">مجله کشت · روسوپیت</p>
+      <h1>{post.data.title}</h1>
+      <p class="muted">
+        <time datetime={post.data.date.toISOString()}>{new Intl.DateTimeFormat("fa-IR", { dateStyle: "long" }).format(post.data.date)}</time>
+        · حدود {new Intl.NumberFormat("fa-IR").format(post.data.minutes)} دقیقه مطالعه
+      </p>
+    </header>
+    <Content />
+  </article>
+</Base>

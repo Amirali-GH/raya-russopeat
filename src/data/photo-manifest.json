@@ -1,0 +1,240 @@
+{
+  "blog-peatland-sustainability-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "blog-roots-water-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "hero-greenhouse-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "hero-peat-bog-dawn-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "hero-peat-substrate-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "product-bag-250l-studio-01": {
+    "width": 1280,
+    "height": 1600,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280
+    ]
+  },
+  "product-bag-300l-studio-01": {
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "product-bag-70l-studio-01": {
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "product-bags-lineup-studio-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "product-bags-warehouse-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "texture-black-peat-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "texture-grades-fine-medium-coarse-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "texture-white-peat-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "trust-delivery-loading-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "trust-farmers-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "trust-nursery-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "usage-mixing-perlite-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "usage-mushroom-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "usage-potting-berries-01": {
+    "width": 1280,
+    "height": 1600,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280
+    ]
+  },
+  "usage-seedling-trays-01": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      640,
+      768,
+      960,
+      1280,
+      1600
+    ]
+  }
+}

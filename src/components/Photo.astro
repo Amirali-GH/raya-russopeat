@@ -1,0 +1,35 @@
+---
+import manifest from "../data/photo-manifest.json";
+import { photoAlts, type PhotoId } from "../data/photo-alts";
+
+interface Props {
+  id: PhotoId;
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const { id, alt, sizes = "100vw", class: className, priority = false } = Astro.props;
+const meta = manifest[id];
+if (!meta) throw new Error(`missing photo manifest for ${id}`);
+const src = (width: number, ext: "avif" | "webp") => `/images/rusopeat/${id}-${width}.${ext}`;
+const srcset = (ext: "avif" | "webp") => meta.widths.map((width) => `${src(width, ext)} ${width}w`).join(", ");
+const fallback = src(meta.widths.includes(1280) ? 1280 : meta.widths.at(-1)!, "webp");
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={srcset("webp")} sizes={sizes} />
+  <img
+    src={fallback}
+    srcset={srcset("webp")}
+    sizes={sizes}
+    alt={alt || photoAlts[id]}
+    width={meta.width}
+    height={meta.height}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={priority ? "high" : "auto"}
+  />
+</picture>

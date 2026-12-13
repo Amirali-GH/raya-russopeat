@@ -1,0 +1,34 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { faqNode } from "../lib/schema";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "پرسش‌ها", path: "/soalat-motadavel" },
+];
+---
+
+<Base
+  title="پرسش‌های پرتکرار پیت ماس"
+  description="آیا پیت ماس کود است؟ فرق آن با خزه اسفاگنوم، روش خیس کردن، قیمت، فروش عمده، بلوبری و هیدروپونیک خیار و گوجه."
+  path="/soalat-motadavel"
+  keywords={["پیت ماس چیست", "آیا پیت ماس کود است", "قیمت پیت ماس", "پیت ماس عمده"]}
+  crumbs={crumbs}
+  jsonLd={faqNode(site.faqs)}
+>
+  <header class="container page-hero">
+    <h1>پرسش‌های پرتکرار</h1>
+    <p class="lede">جواب‌ها را کوتاه نگه داشته‌ایم. جایی که عدد پژوهشی لازم بوده به مجله کشت لینک شده است.</p>
+  </header>
+  <section class="container section">
+    {site.faqs.map((item) => (
+      <details class="faq">
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+        {item.href && <p><a href={item.href.to}>{item.href.label}</a></p>}
+      </details>
+    ))}
+  </section>
+</Base>

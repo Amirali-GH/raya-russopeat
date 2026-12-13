@@ -1,0 +1,227 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { featuredProducts, site } from "../data/site";
+import { abs } from "../lib/schema";
+import { whatsappHref } from "../lib/format";
+
+const products = featuredProducts();
+const jsonLd = {
+  "@type": "ItemList",
+  name: "پیت ماس‌های پیشنهادی روسوپیت",
+  itemListElement: products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: product.name,
+    url: abs(Astro.site, `/kharid-pit-mas/${product.slug}`),
+  })),
+};
+const wa = whatsappHref(site.contact.whatsapp, "سلام، برای خرید پیت ماس پیام می‌دهم.");
+---
+
+<Base
+  title="خرید پیت ماس | قیمت و فروش عمده | روسوپیت"
+  description="خرید پیت ماس سفید و سیاه برای نشا، گلخانه و باغ. گرید ریز تا درشت، بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری، ارسال به سراسر ایران. قیمت روی سایت نمونه است."
+  path="/"
+  keywords={["خرید پیت ماس", "پیت ماس عمده", "قیمت پیت ماس", "پیت ماس چیست", "پیت ماس گلخانه", "روسوپیت"]}
+  jsonLd={jsonLd}
+>
+  <section class="container hero">
+    <div class="rise">
+      <p class="kicker">{site.brand.name} · {site.brand.nameEn}</p>
+      <h1>خرید پیت ماس برای نشا، گلخانه و باغ</h1>
+      <p class="lede">
+        {site.brand.tagline}. پیت ماس ماده‌ای آلی و الیافی است که طی هزاران سال از تجزیه آهسته خزه اسفاگنوم در مرداب‌های کم‌اکسیژن ساخته می‌شود.
+        در ایران بیشتر پایه بستر نشاست، نه لزوماً بستر اصلی هیدروپونیک. بسته‌های ۷۰، ۲۵۰ و ۳۰۰ لیتری را این‌جا می‌چینید؛ قیمت کارت‌ها نمونه است و قیمت روز را باید جدا بپرسید.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="/kharid-pit-mas">خرید پیت ماس</a>
+        <a class="btn btn-brass" href={`tel:${site.contact.mobileTel}`}>سفارش تلفنی</a>
+        <a class="btn btn-ghost" href="/gheymat-pit-mas">قیمت پیت ماس</a>
+      </div>
+    </div>
+    <div class="hero-collage rise rise-2">
+      <div class="hero-main">
+        <Photo id="hero-greenhouse-01" priority sizes="(min-width: 980px) 640px, 100vw" />
+        <div class="float-card">
+          <strong>۶۲٫۸٪</strong>
+          <span>آب حجمی در مخلوط ۸۰٪ پیت + ۲۰٪ پرلیت؛ پژوهش ۲۰۲۳، نه آزمایش این کالا.</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <Photo id="hero-peat-substrate-01" sizes="(min-width: 980px) 360px, 48vw" />
+        <Photo id="hero-peat-bog-dawn-01" sizes="(min-width: 980px) 360px, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container metrics" aria-label="نکات کلیدی">
+    <article class="metric"><b>نشا</b><span>بزرگ‌ترین کاربرد حرفه‌ای پیت در گلخانه‌های ایران</span></article>
+    <article class="metric"><b>۷۰ تا ۳۰۰</b><span>لیتر؛ حجم بسته‌های همین فروشگاه</span></article>
+    <article class="metric"><b>۲۰ تا ۵۰٪</b><span>سهم معمول پیت در بستر توت‌فرنگی، نه کل مخلوط</span></article>
+    <article class="metric"><b>سراسر ایران</b><span>{site.shipping.coverage}. کرایه جداست</span></article>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>پیت ماس آماده سفارش</h2>
+      <a href="/kharid-pit-mas">همه گریدها</a>
+    </div>
+    <div class="grid-3">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+
+  <section class="container section split">
+    <div>
+      <p class="kicker">پیت ماس چیست</p>
+      <h2>تورب الیافی، نه کود</h2>
+      <p>
+        رنگش از بور تا قهوه‌ای تیره عوض می‌شود و بافتش سبک و یکدست است. خاستگاه کلاسیک آن کانادا، شمال روسیه، اسکاندیناوی و بالتیک، و اسکاتلند است.
+        در آمار واردات ۲۰۱۹ ایران، مبدأها پراکنده‌تر از «فقط بالتیک» بوده‌اند. جزئیات و رقم‌ها در مجله کشت است.
+      </p>
+      <p>
+        فروشندگان گاهی از جذب آب تا ۲۰ برابر وزن حرف می‌زنند. عدد آزمایشگاهی قابل‌استنادتری که این‌جا تکرار می‌کنیم همان ۶۲٫۸ درصد حجمی برای مخلوط پیت و پرلیت است.
+        پیت خالص ممکن است زهکشی ضعیفی داشته باشد؛ با پرلیت یا کوکو ترکیبش کنید.
+      </p>
+      <p><a class="text-link" href="/blog/pit-mas-chist">پیت ماس چیست و چه کاربردی دارد؟</a></p>
+    </div>
+    <figure class="frame">
+      <Photo id="hero-peat-bog-dawn-01" sizes="(min-width: 980px) 520px, 100vw" />
+    </figure>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>کجا در گلخانه به کار می‌رود؟</h2>
+      <a href="/moghayese-pit-mas">مقایسه انواع</a>
+    </div>
+    <div class="use-grid four">
+      <article class="info-card">
+        <Photo id="usage-seedling-trays-01" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>نشای خیار، فلفل و سبزی</h3>
+        <p>بزرگ‌ترین مصرف حرفه‌ای. دستور رایج: ۵۰٪ پیت یا کوکو، ۳۰٪ پرلیت، ۲۰٪ ورمیکولیت؛ یا ۷۰٪ پیت، ۲۰٪ پرلیت، ۱۰٪ ورمی‌کمپوست.</p>
+      </article>
+      <article class="info-card">
+        <Photo id="usage-mixing-perlite-01" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>گروبگ، نه بستر همیشگی هیدروپونیک</h3>
+        <p>خیار، گوجه، فلفل و بادمجان در نشا و گروبگ آماده پیت می‌بینند. در کشت دائمی مناطق گرم و خشک، توصیه ایرانی بیشتر کوکو و پرلیت است.</p>
+      </article>
+      <article class="info-card">
+        <Photo id="usage-potting-berries-01" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>توت‌فرنگی، به‌عنوان جزء مخلوط</h3>
+        <p>سهم معمول ۲۰ تا ۵۰ درصد است. اوهایو حدود ۲۰ تا ۲۵ درصد پیت را کنار پرلیت و کوکو می‌گذارد. pH بستر حدود ۵٫۵ تا ۶.</p>
+      </article>
+      <article class="info-card">
+        <Photo id="usage-mushroom-01" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>بلوبری و قارچ</h3>
+        <p>بلوبری pH حدود ۴٫۵ تا ۵٫۵ می‌خواهد و پیت خام اسیدی به کارش می‌آید. خاک پوششی قارچ دکمه‌ای باید با آهک به حدود ۷ تا ۷٫۵ برسد.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="band">
+      <h2>پیت ماس عمده برای کسی که هر هفته سینی پر می‌کند</h2>
+      <p>
+        در خبر ایرنا (سال صفحه نامشخص) اصفهان ۱۰۵۶ هکتار خیار و ۹۸۵ هکتار فلفل داشته است. هیدروپونیک سبزی استان در مرداد ۱۴۰۴ فقط حدود ۷ تا ۸ هکتار گزارش شده.
+        پس حجم اصلی، نشا و گروبگ است نه مزرعه هیدروپونیک گسترده. حداقل سفارش عمده روی این سایت هنوز عدد نمونه است.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-brass" href="/pit-mas-omde">پیت ماس عمده</a>
+        <a class="btn btn-line" href={wa}>واتساپ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="moghayese">
+    <div class="section-head">
+      <h2>مقایسه پیت ماس</h2>
+      <a href="/moghayese-pit-mas">جدول کامل</a>
+    </div>
+    <p class="lede">پیت ماس سفید و سیاه، گرید، خام در برابر کوددار، و این‌که پیت ماس یا کوکوپیت را برای کدام کشت بردارید. سطح قیمت فقط پایین، متوسط یا بالاست.</p>
+    <div class="cmp-cards four">
+      <a class="cmp-card cmp-link" href="/moghayese-pit-mas#sefid-siah">
+        <Photo id="texture-white-peat-01" class="cmp-photo" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>پیت ماس سفید و سیاه</h3>
+        <p>سفید برای نشا و هوا. سیاه برای خاک باغچه و، بعد از آهک، پایه خاک پوششی قارچ.</p>
+      </a>
+      <a class="cmp-card cmp-link" href="/moghayese-pit-mas#gerid">
+        <Photo id="texture-grades-fine-medium-coarse-01" class="cmp-photo" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>ریز، متوسط، درشت</h3>
+        <p>ریز برای بذر، متوسط برای گلدان، درشت برای تهویه. گرید، pH را عوض نمی‌کند.</p>
+      </a>
+      <a class="cmp-card cmp-link" href="/moghayese-pit-mas#kham">
+        <div class="swatch cmp-swatch" data-tone="neutral" aria-hidden="true"></div>
+        <h3>خام یا کوددار</h3>
+        <p>خام اسیدی است. خنثی‌شده فقط pH است. کوددار غذای پایه دارد و روسوپیت فعلاً آن را نمی‌فروشد.</p>
+      </a>
+      <a class="cmp-card cmp-link" href="/moghayese-pit-mas#kokopit">
+        <Photo id="usage-mixing-perlite-01" class="cmp-photo" sizes="(min-width: 980px) 260px, 100vw" />
+        <h3>پیت ماس یا کوکوپیت</h3>
+        <p>نشا با پیت. هیدروپونیک طولانی خیار و گوجه، بیشتر با کوکو و پرلیت.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>مجله کشت و خاک</h2>
+      <a href="/blog">همه مقاله‌ها</a>
+    </div>
+    <div class="grid-2">
+      <article class="post-card">
+        <h3><a href="/blog/pit-mas-chist">پیت ماس چیست و چه کاربردی دارد؟</a></h3>
+        <p>تعریف، واردات ۲۰۱۹، و فرق ادعای ۲۰ برابر با درصد حجمی پژوهش.</p>
+      </article>
+      <article class="post-card">
+        <h3><a href="/blog/moghayese-pit-mas-va-cocopeat">مقایسه پیت ماس و کوکوپیت</a></h3>
+        <p>آب، نمک، نیتروژن و این‌که در هیدروپونیک ایران کدام رایج‌تر است.</p>
+      </article>
+      <article class="post-card">
+        <h3><a href="/blog/tarkib-khak-nesha">بهترین ترکیب خاک برای نشا</a></h3>
+        <p>دو دستور ایرانی با نسبت حجمی، و چرا پیت را تنها نریزید.</p>
+      </article>
+      <article class="post-card">
+        <h3><a href="/blog/pit-mas-blueberry-tootfarangi">پیت ماس برای بلوبری و توت‌فرنگی</a></h3>
+        <p>pH، سهم مخلوط، و آمار اصفهان با ذکر تعارض منابع.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>خزانه، کشت و ارسال</h2>
+    </div>
+    <p class="sample-note">این عکس‌ها صحنه کار را نشان می‌دهند. نقل‌قول مشتری واقعی هنوز جمع نشده و اسمی به چهره‌ها نسبت داده نشده است.</p>
+    <div class="quote-grid grid-3">
+      <figure class="quote-card">
+        <Photo id="trust-nursery-01" sizes="(min-width: 980px) 360px, 100vw" />
+        <figcaption>خزانه نشا</figcaption>
+      </figure>
+      <figure class="quote-card">
+        <Photo id="trust-farmers-01" sizes="(min-width: 980px) 360px, 100vw" />
+        <figcaption>نشاکاری در گلخانه</figcaption>
+      </figure>
+      <figure class="quote-card">
+        <Photo id="trust-delivery-loading-01" sizes="(min-width: 980px) 360px, 100vw" />
+        <figcaption>بارگیری کیسه برای ارسال</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>پرسش‌های کوتاه</h2>
+      <a href="/soalat-motadavel">همه پرسش‌ها</a>
+    </div>
+    {site.faqs.slice(0, 4).map((item) => (
+      <details class="faq">
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </section>
+</Base>

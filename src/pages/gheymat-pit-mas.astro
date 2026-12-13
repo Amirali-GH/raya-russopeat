@@ -1,0 +1,79 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { faNum, formatToman, productPath } from "../lib/format";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "قیمت پیت ماس", path: "/gheymat-pit-mas" },
+];
+---
+
+<Base
+  title="قیمت پیت ماس | نرخ نمونه و آگهی بازار"
+  description="قیمت پیت ماس روسوپیت هنوز قطعی نیست و رقم کارت‌ها نمونه است. جدول آگهی برندهای وارداتی در ۲۷ آبان ۱۴۰۵، از حدود ۴٫۲ تا ۱۵٫۵ میلیون تومان برای کیسه نزدیک ۳۰۰ لیتر."
+  path="/gheymat-pit-mas"
+  keywords={["قیمت پیت ماس", "قیمت پیت ماس ۳۰۰ لیتری", "خرید پیت ماس", "پیت ماس عمده"]}
+  crumbs={crumbs}
+>
+  <header class="container page-hero">
+    <h1>قیمت پیت ماس</h1>
+    <p class="lede">
+      قیمت روسوپیت را صاحب فروشگاه هنوز اعلام نکرده است. رقمی که کنار کالا می‌بینید فقط برای این است که سبد و درگاه آزمایشی کار کنند و با برچسب «قیمت نمونه» مشخص شده.
+      قیمت واقعی به گرید، حجم، خام یا خنثی بودن، نرخ ارز، کرایه و تاریخ خرید بستگی دارد.
+    </p>
+  </header>
+
+  <section class="container section">
+    <h2>رقم نمونه روی همین سایت</h2>
+    <div class="table-wrap panel">
+      <table>
+        <thead>
+          <tr><th>کالا</th><th>حجم</th><th>قیمت نمونه</th></tr>
+        </thead>
+        <tbody>
+          {site.products.map((product) => (
+            <tr>
+              <td><a href={productPath(product.slug)}>{product.name}</a></td>
+              <td>{faNum(product.volumeLiters)} لیتر</td>
+              <td>{formatToman(product.priceToman)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">این ستون را بعد از تعیین قیمت واقعی در <code>src/data/site.ts</code> عوض کنید و <code>pricesAreSample</code> را خاموش کنید.</p>
+  </section>
+
+  <section class="container section">
+    <h2>آگهی دیگران در ۲۷ آبان ۱۴۰۵</h2>
+    <p>
+      جدول زیر قیمت روسوپیت نیست. از آگهی خرده‌فروشی و واردکننده‌ها در همان تاریخ برداشته شده و بسیاری از صفحه‌ها تاریخ به‌روزرسانی ندارند.
+      جمع‌بندی همان بررسی، بازه کیسه حدود ۳۰۰ لیتری را ۴٫۲ تا ۱۵٫۹ میلیون تومان نوشته؛ در ردیف‌های مشخص جدول، سقف ۱۵٫۵ میلیون است.
+      این فاصله یعنی بازار شفاف نیست و قیمت به برند و روز خرید بند است.
+    </p>
+    <div class="table-wrap panel">
+      <table>
+        <thead>
+          <tr><th>کالای آگهی‌شده</th><th>قیمت تومان</th><th>هر لیتر، محاسبه همان بررسی</th><th>منبع</th></tr>
+        </thead>
+        <tbody>
+          {site.marketAds.map((row) => (
+            <tr>
+              <td>{row.product}</td>
+              <td>{row.price}</td>
+              <td>{row.perLiter}</td>
+              <td>{row.source}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      کیسه کوچک‌تر لزوماً ارزان‌تر از آب درنمی‌آید: فری‌پیت ۷۰ لیتری در همین جدول حدود ۹۹ هزار تومان در لیتر است، در حالی که برخی کیسه‌های ۳۰۰ لیتری حدود ۲۶ تا ۵۲ هزار تومان در لیتر محاسبه شده‌اند.
+      مقایسه کیلویی پیت با کوکوپیت گمراه‌کننده است، چون پیت را لیتری می‌فروشند. یک جدول قدیمی و کم‌اعتمادِ فروشگاه تاریس برای هر کیلو، کوکوپیت را ۶۵ هزار، پرلیت را ۸۰ هزار و ورمیکولیت را ۱۲۰ هزار تومان گذاشته بود؛ آن ردیف «فروخته‌شده» بوده و تاریخ ندارد.
+    </p>
+    <p>قیمت روز روسوپیت را تلفنی بپرسید: <a href={`tel:${site.contact.mobileTel}`}>{site.contact.mobileDisplay}</a>{site.contact.isPlaceholder && " (شماره نمونه)"}. برای حجم بالا صفحه <a href="/pit-mas-omde">پیت ماس عمده</a> را ببینید.</p>
+  </section>
+</Base>

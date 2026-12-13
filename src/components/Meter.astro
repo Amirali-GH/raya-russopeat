@@ -1,0 +1,16 @@
+---
+interface Props {
+  value: number;
+  label: string;
+}
+const { value, label } = Astro.props;
+const score = Math.max(0, Math.min(5, Math.round(value)));
+const dots = [1, 2, 3, 4, 5];
+---
+
+<span class="meter" role="img" aria-label={`${label}: ${score} از ۵`}>
+  <span class="meter-name">{label}</span>
+  <span class="meter-dots">
+    {dots.map((dot) => <i class:list={{ on: dot <= score }} />)}
+  </span>
+</span>

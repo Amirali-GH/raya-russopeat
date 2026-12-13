@@ -1,0 +1,15 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="صفحه پیدا نشد" description="این نشانی در فروشگاه روسوپیت نیست." path="/404" robots="noindex,follow">
+  <header class="container page-hero">
+    <h1>این صفحه پیدا نشد</h1>
+    <p class="lede">نشانی را بررسی کنید یا از خرید پیت ماس شروع کنید.</p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="/kharid-pit-mas">خرید پیت ماس</a>
+      <a class="btn btn-ghost" href="/">خانه</a>
+    </div>
+  </header>
+</Base>

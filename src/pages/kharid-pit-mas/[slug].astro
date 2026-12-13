@@ -1,0 +1,88 @@
+---
+export const prerender = true;
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { bagPhotoId } from "../../data/photo-alts";
+import { getProduct, site } from "../../data/site";
+import { faNum, formatToman, productPath } from "../../lib/format";
+import { productNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return site.products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const product = getProduct(Astro.params.slug || "");
+if (!product) {
+  throw new Error("product missing");
+}
+const related = site.products.filter((item) => item.id !== product.id).slice(0, 3);
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "خرید پیت ماس", path: "/kharid-pit-mas" },
+  { name: product.name, path: productPath(product.slug) },
+];
+---
+
+<Base
+  title={product.seoTitle}
+  description={product.seoDescription}
+  path={productPath(product.slug)}
+  keywords={product.keywords}
+  crumbs={crumbs}
+  jsonLd={productNode(Astro.site, product)}
+>
+  <article class="container section product-layout">
+    <div class:list={["product-photo", product.volumeLiters === 250 ? "ratio-45" : "ratio-1"]}>
+      <Photo
+        id={bagPhotoId(product.volumeLiters)}
+        alt={`${product.name}؛ کیسه ${faNum(product.volumeLiters)} لیتری برند روسوپیت`}
+        sizes="(min-width: 980px) 480px, 100vw"
+      />
+    </div>
+    <div class="buybox">
+      <p class="kicker">{product.color} · گرید {product.grade} · {product.treatment}</p>
+      <h1>{product.name}</h1>
+      <p class="price">
+        {formatToman(product.priceToman)}
+        {site.pricesAreSample && <small>قیمت نمونه نمایشی، نه قیمت قطعی روسوپیت</small>}
+      </p>
+      <ul class="spec-list">
+        <li><span>حجم</span><strong>{faNum(product.volumeLiters)} لیتر</strong></li>
+        <li><span>گرید</span><strong>{product.grade}</strong></li>
+        <li><span>نوع</span><strong>{product.color}، {product.treatment}</strong></li>
+        <li><span>شناسه</span><strong>{product.sku}</strong></li>
+        <li><span>ارسال</span><strong>{site.shipping.coverage}</strong></li>
+      </ul>
+      <p class="fine">{product.phNote}</p>
+      <p class="fine">{site.shipping.detail}</p>
+      <div class="qty" aria-label="تعداد بسته">
+        <button type="button" data-qty-dec aria-label="کم کردن">−</button>
+        <input data-qty value="1" inputmode="numeric" min="1" max="200" aria-label="تعداد" />
+        <button type="button" data-qty-inc aria-label="افزودن">+</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-dark" type="button" data-add data-id={product.id}>افزودن به سبد</button>
+        <a class="btn btn-ghost" href={`tel:${site.contact.mobileTel}`}>سفارش تلفنی</a>
+      </div>
+    </div>
+  </article>
+  <div class="container prose" style="padding-bottom:2rem">
+    {product.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <h2>به درد این کارها می‌خورد</h2>
+    <ul>
+      {product.uses.map((use) => <li>{use}</li>)}
+    </ul>
+    <p>
+      وزن این بسته اعلام نشده است. در آگهی‌های بازار، فری‌پیت ۷۰ لیتری ۱۸ کیلو و پیندستراپ ۳۰۰ لیتری حدود ۵۵ کیلو نوشته شده؛ آن‌ها برند دیگری هستند.
+      اگر بین سفید و سیاه یا پیت و کوکو مردد هستید، <a href="/moghayese-pit-mas">مقایسه</a> و <a href="/blog/khis-kardan-pit-mas">روش خیس کردن</a> را ببینید.
+    </p>
+    <p class="fine">{site.policies.returns}</p>
+  </div>
+  <section class="container section">
+    <h2>بسته‌های دیگر</h2>
+    <div class="grid-3">
+      {related.map((item) => <ProductCard product={item} />)}
+    </div>
+  </section>
+</Base>

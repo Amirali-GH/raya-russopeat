@@ -1,0 +1,27 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "سبد", path: "/sabad" },
+];
+---
+
+<Base
+  title="سبد خرید"
+  description={`سبد خرید ${site.brand.name}. قیمت‌ها نمونه است و کرایه حمل جداگانه حساب می‌شود.`}
+  path="/sabad"
+  robots="noindex,follow"
+  crumbs={crumbs}
+>
+  <header class="container page-hero">
+    <h1>سبد خرید</h1>
+    <p class="lede">مبلغ این صفحه بهای کالاست، بدون کرایه. برای پرداخت به درگاه زرین‌پال می‌روید؛ تا وقتی سندباکس روشن است پول واقعی جابه‌جا نمی‌شود.</p>
+  </header>
+  <section class="container section" id="cart-root">
+    <p>در حال خواندن سبد…</p>
+  </section>
+  <noscript class="container"><p>برای دیدن سبد جاوااسکریپت لازم است. می‌توانید تلفنی سفارش دهید: {site.contact.mobileDisplay}</p></noscript>
+</Base>

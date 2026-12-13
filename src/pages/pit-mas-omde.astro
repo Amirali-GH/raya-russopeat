@@ -1,0 +1,79 @@
+---
+export const prerender = true;
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import { site } from "../data/site";
+import { faNum, whatsappHref } from "../lib/format";
+
+const crumbs = [
+  { name: "خانه", path: "/" },
+  { name: "پیت ماس عمده", path: "/pit-mas-omde" },
+];
+const wa = whatsappHref(site.contact.whatsapp, "سلام، برای پیت ماس عمده پیام می‌دهم.");
+---
+
+<Base
+  title="پیت ماس عمده | فروش برای گلخانه و نشا"
+  description="پیت ماس عمده برای تولید نشا و گروبگ. حداقل سفارش روی سایت عدد نمونه است. بازار حجمی گلخانه در ایران بیشتر نشای خیار و فلفل است تا هیدروپونیک گسترده."
+  path="/pit-mas-omde"
+  keywords={["پیت ماس عمده", "خرید پیت ماس", "پیت ماس گلخانه", "بستر نشا"]}
+  crumbs={crumbs}
+>
+  <header class="container page-hero">
+    <h1>پیت ماس عمده</h1>
+    <p class="lede">
+      سفارش عمده یعنی گرید، شهر و تعداد را با هم ببندیم، نه این‌که یک درصد تخفیف ساختگی روی سایت بنویسیم.
+      حداقل گفت‌وگو در این پیش‌نمایش {faNum(site.commerce.wholesaleMinPacks)} بسته است و این عدد سیاست نمونه است؛ در پیکربندی عوضش کنید.
+    </p>
+  </header>
+  <section class="container section">
+    <Photo id="product-bags-warehouse-01" class="wide-photo" sizes="(min-width: 980px) 1100px, 100vw" />
+  </section>
+  <section class="container section prose">
+    <h2>حجم بازار کجاست؟</h2>
+    <p>
+      منابع ایرانی پیت را پایه بستر نشا می‌دانند، نه بستر اصلی هیدروپونیک دائمی خیار و گوجه.
+      در خبر ایرنا که سالش در صفحه نیامده، اصفهان ۱۰۵۶ هکتار خیار (۱۸۱ هزار تن) و ۹۸۵ هکتار فلفل (۱۳۲۹۰۰ تن) داشته، در برابر ۱۷ هکتار توت‌فرنگی.
+      مدیر امور باغبانی جهاد اصفهان در ۴ مرداد ۱۴۰۴ هیدروپونیک سبزی و صیفی استان را حدود ۷ تا ۸ هکتار و هیدروپونیک گل را حدود ۳۰ تا ۴۰ هکتار گفته و آن را بسیار محدود خوانده است.
+      اگر مشتری گلخانه‌ای دارید، احتمال بیشتر این است که برای سینی نشا و گروبگ ترکیبی زنگ بزند.
+    </p>
+    <p>
+      آمار جدیدتر توت‌فرنگی (اصفهان امروز، ۱۸ بهمن ۱۴۰۴) فقط برای فلاورجان ۲۰ هکتار و بیش از ۱۰۰۰ تن گفته و بیش از ۷۰ درصد آن را هیدروپونیک دانسته.
+      این با رقم ۱۷ هکتار قبلی استان نمی‌خواند. بازار توت‌فرنگی تخصصی و کوچک‌تر از خیار و فلفل است و پیت در آن معمولاً جزء ۲۰ تا ۵۰ درصد بستر است.
+    </p>
+    <h2>چه چیزی را عمده می‌فروشیم؟</h2>
+    <ul>
+      <li>همان گریدهای خرده: سفید ریز، متوسط و درشت، سیاه، و خنثی‌شده. قیمت همکاری بعد از تعداد اعلام می‌شود.</li>
+      <li>برگه pH و EC هر بچ را اگر صاحب کالا داشته باشد باید جدا به فایل فروشگاه اضافه کند. آگهی‌های بازار از EC حدود ۰٫۳۵ تا ۱٫۸ و pH حدود ۵ تا ۶٫۵ پراکنده‌اند و این پراکندگی خودش دلیل خواستن آنالیز است. روسوپیت هنوز چنین برگه‌ای نگذاشته.</li>
+      <li>پرلیت داخلی کمتر از ارز تکان می‌خورد. اگر مخلوط آماده می‌خواهید، بگویید تا نسبت را با شما تنظیم کنیم؛ نسبت آماده را بدون آزمایش آب شما روی کیسه حک نمی‌کنیم.</li>
+    </ul>
+    <h2>حمل</h2>
+    <p>{site.shipping.coverage}. {site.shipping.detail} پیت حجیم است و کرایه بخش جدی قیمت تمام‌شده می‌شود، پس شهر را در همان پیام اول بنویسید.</p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href={wa}>درخواست عمده در واتساپ</a>
+      <a class="btn btn-ghost" href="/sefaresh">فرم سفارش</a>
+    </div>
+  </section>
+  <section class="container section">
+    <h2>فرم کوتاه عمده</h2>
+    <form id="inquiry-form" class="form-grid panel">
+      <input type="hidden" name="kind" value="wholesale" />
+      <div class="hp" aria-hidden="true"><label>شرکت <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="form-grid two">
+        <label><span>نام</span><input name="name" required autocomplete="name" /></label>
+        <label><span>موبایل</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۰۰۰۰۰۰۰" /></label>
+      </div>
+      <label><span>گرید و حجم</span>
+        <select name="product">
+          {site.products.map((product) => <option value={product.name}>{product.name}</option>)}
+          <option value="ترکیب سفارشی">ترکیب سفارشی نشا</option>
+        </select>
+      </label>
+      <label><span>تعداد بسته</span><input name="quantity" inputmode="numeric" placeholder={`مثلاً ${faNum(site.commerce.wholesaleMinPacks)}`} /></label>
+      <label><span>شهر و توضیح</span><textarea name="message" required placeholder="شهر، محصول کشت و این‌که نشا می‌خواهید یا گروبگ"></textarea></label>
+      <p id="inquiry-alert" class="alert" hidden></p>
+      <button class="btn btn-dark" type="submit">ثبت درخواست عمده</button>
+      <p class="fine">فرم روی سرور ذخیره می‌شود و ایمیل خودکار نمی‌فرستد. بعد از ثبت، لینک واتساپ همان متن را می‌دهد.</p>
+    </form>
+  </section>
+</Base>
