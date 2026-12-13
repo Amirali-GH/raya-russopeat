@@ -1,0 +1,10 @@
+services:
+  website:
+    networks:
+      default:
+      aminyx_shared_network:
+        aliases:
+          - rusopeat-web
+networks:
+  aminyx_shared_network:
+    external: true
