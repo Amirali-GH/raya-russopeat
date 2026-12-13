@@ -64,7 +64,7 @@ const mobileDisplay = "۰۹۱۲۰۰۰۰۰۰۰";
 
 export const site = {
   preview: {
-    enabled: true,
+    enabled: false,
     message:
       "پیش‌نمایش فروشگاه: تلفن، نشانی و قیمت‌ها هنوز نمونه‌اند و در src/data/site.ts عوض می‌شوند. پیش از دریافت پول واقعی، درگاه را با شناسه پذیرنده خودتان فعال کنید.",
   },
