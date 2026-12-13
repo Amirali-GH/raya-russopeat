@@ -1,15 +1,21 @@
 ---
 interface Props {
-  tone?: "ink" | "cream";
+  /** Emblem for the header. Full lockup sits on a light badge in the footer. */
+  variant?: "emblem" | "lockup";
 }
 
-const { tone = "ink" } = Astro.props;
+const { variant = "emblem" } = Astro.props;
 ---
 
-<span class:list={["logo", `logo-${tone}`]}>
-  <img class="logo-mark" src={`/brand/mark-${tone}.svg`} alt="" width="44" height="63" />
-  <span class="logo-lock">
-    <img class="logo-word" src={`/brand/word-${tone}.svg`} alt="RUSSOPEAT" width="168" height="24" />
-    <small>پیت ماس روسیه</small>
-  </span>
-</span>
+{
+  variant === "lockup" ? (
+    <span class="logo-badge">
+      <img class="logo-lockup" src="/brand/lockup.png" alt="RUSSOPEAT" width="640" height="500" />
+    </span>
+  ) : (
+    <span class="logo">
+      <img class="logo-emblem" src="/brand/emblem.png" alt="RUSSOPEAT" width="220" height="270" />
+      <span class="logo-fa">پیت ماس روسیه</span>
+    </span>
+  )
+}

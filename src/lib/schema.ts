@@ -27,7 +27,7 @@ export function storeNode(siteUrl: URL | undefined) {
       url: abs(siteUrl, "/sefaresh"),
     })),
     image: abs(siteUrl, site.images.og),
-    logo: abs(siteUrl, "/brand/logo.svg"),
+    logo: abs(siteUrl, "/brand/lockup.png"),
     address: {
       "@type": "PostalAddress",
       streetAddress: site.contact.address,
